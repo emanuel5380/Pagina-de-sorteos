@@ -9,12 +9,12 @@ export const site = {
   // Tu nombre como desarrollador (aparece en "Sobre mí" y en el Schema)
   owner: 'Tu Nombre',
   // Dominio final SIN barra al final
-  url: 'https://www.tudominio.com',
+  url: 'https://paginasderifas.com',
   // WhatsApp en formato internacional sin "+" ni espacios
   whatsapp: '573053294354',
   // Teléfono para mostrar
   phoneDisplay: '+57 305 329 4354',
-  email: 'hola@tudominio.com',
+  email: 'hola@paginasderifas.com',
   city: 'Medellín',
   region: 'Antioquia',
   country: 'CO',
