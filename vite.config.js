@@ -17,7 +17,6 @@ function structuredData() {
       url: `${site.url}/`,
       image: `${site.url}/og-image.png`,
       telephone: `+${site.whatsapp}`,
-      email: site.email,
       priceRange: '$$',
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: site.country },
       areaServed: { '@type': 'Country', name: site.countryName },

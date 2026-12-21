@@ -14,7 +14,6 @@ export const site = {
   whatsapp: '573053294354',
   // Teléfono para mostrar
   phoneDisplay: '+57 305 329 4354',
-  email: 'hola@paginasderifas.com',
   city: 'Medellín',
   region: 'Antioquia',
   country: 'CO',

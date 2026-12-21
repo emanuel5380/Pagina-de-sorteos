@@ -12,7 +12,6 @@ export default function CTA() {
             Cuéntame tu idea por WhatsApp. En menos de 24 horas te envío una propuesta con precio cerrado.
           </p>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn mt-6 bg-white text-ink hover:bg-gold">Cotizar por WhatsApp</a>
-          <p className="mt-4 text-[14px] text-white/75">o escribe a <a href={`mailto:${site.email}`} className="font-semibold text-white underline underline-offset-4">{site.email}</a></p>
         </div>
       </div>
     </section>
