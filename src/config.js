@@ -20,6 +20,8 @@ export const site = {
   countryName: 'Colombia',
   // Días hábiles de entrega para el plan básico
   deliveryDays: '5 a 10',
+  // Contenedor de Google Tag Manager (deja '' para no medir visitas)
+  gtmId: 'GTM-TF78MW4Z',
   // Redes (deja '' si no tienes)
   instagram: '',
   facebook: '',

@@ -64,6 +64,10 @@ function structuredData() {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
 }
 
+// Código oficial de instalación de Google Tag Manager
+const gtmHead = (id) => `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');</script>`
+const gtmBody = (id) => `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
+
 function siteSeo() {
   let isSsr = false
   return {
@@ -79,6 +83,8 @@ function siteSeo() {
         .replace(/%OWNER%/g, esc(site.owner || site.brand))
         .replace(/%BRAND%/g, esc(site.brand))
         .replace(/%URL%/g, site.url)
+        .replace('<!--gtm-head-->', () => (site.gtmId ? gtmHead(site.gtmId) : ''))
+        .replace('<!--gtm-body-->', () => (site.gtmId ? gtmBody(site.gtmId) : ''))
         .replace('<!--json-ld-->', `<script type="application/ld+json">\n${structuredData()}\n</script>`)
       },
     },
