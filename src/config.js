@@ -11,9 +11,9 @@ export const site = {
   // Dominio final SIN barra al final
   url: 'https://www.tudominio.com',
   // WhatsApp en formato internacional sin "+" ni espacios
-  whatsapp: '573000000000',
+  whatsapp: '573053294354',
   // Teléfono para mostrar
-  phoneDisplay: '+57 300 000 0000',
+  phoneDisplay: '+57 305 329 4354',
   email: 'hola@tudominio.com',
   city: 'Medellín',
   region: 'Antioquia',

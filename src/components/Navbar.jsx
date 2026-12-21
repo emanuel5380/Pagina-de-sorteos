@@ -10,15 +10,16 @@ const links = [
   { href: '#preguntas', label: 'Preguntas' },
 ]
 
-// Logo: una balota de lotería
+// Logo: boleta de rifa sobre fondo rojo
 export function Logo({ light = false }) {
   return (
     <span className={`flex items-center gap-2.5 ${light ? 'text-white' : 'text-ink'}`}>
       <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
-        <rect width="64" height="64" rx="10" fill="#D23A26" />
-        <circle cx="32" cy="32" r="18" fill="#F2B705" />
-        <circle cx="32" cy="32" r="11" fill="#fff" />
-        <text x="32" y="37.5" textAnchor="middle" fontFamily="Geist, Arial, sans-serif" fontWeight="700" fontSize="15" fill="#16130F">7</text>
+        <rect width="64" height="64" rx="12" fill="#C2311E" />
+        <g fill="none" stroke="#fff" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M16 21H48a3 3 0 0 1 3 3v4.5a3.5 3.5 0 0 0 0 7V40a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3v-4.5a3.5 3.5 0 0 0 0-7V24a3 3 0 0 1 3-3Z" />
+          <path d="M42 25v14" strokeDasharray="2.4 3.4" />
+        </g>
       </svg>
       <span className="display text-[24px] leading-none">{site.brand}</span>
     </span>
