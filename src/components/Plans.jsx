@@ -9,7 +9,7 @@ export default function Plans() {
       <div className="wrap">
         <SectionHead id="planes-titulo" title="Planes para tu página de rifas.">
           Los tres incluyen diseño con tu marca, versión para celular, SEO y capacitación. El precio depende de lo que necesites;
-          te lo envío cerrado por WhatsApp.
+          te envío el valor exacto por WhatsApp.
         </SectionHead>
 
         <div className="mt-14 grid border-t-2 border-ink lg:grid-cols-3">

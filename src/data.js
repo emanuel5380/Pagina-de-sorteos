@@ -10,7 +10,6 @@ export const features = [
   { icon: 'BarChart3', title: 'Barra de progreso y urgencia', text: 'Porcentaje vendido en tiempo real, cuenta regresiva y etiquetas tipo "¡Últimos números!" que impulsan la compra.' },
   { icon: 'LayoutDashboard', title: 'Panel administrativo', text: 'Crea rifas, cambia premios, aprueba pagos manuales, exporta ventas a Excel y mira tus reportes desde el celular.' },
   { icon: 'Search', title: 'Consulta de boletas', text: 'Cada comprador revisa sus números con su cédula o celular y recibe la confirmación por correo o WhatsApp.' },
-  { icon: 'Trophy', title: 'Página de ganadores', text: 'Publica resultados y ganadores con foto y video. Es tu mejor prueba de transparencia para vender la próxima rifa.' },
 ]
 
 export const lotteries = [
@@ -56,12 +55,11 @@ export const plans = [
   {
     name: 'A la medida',
     tag: 'Para empresas y equipos',
-    desc: 'Para empresas de sorteos, fundaciones o equipos con vendedores que necesitan algo más.',
+    desc: 'Para empresas de sorteos o equipos con vendedores que necesitan funciones a la medida.',
     items: [
       'Todo lo del plan de pagos automáticos',
       'Varias rifas activas al mismo tiempo',
       'Vendedores con comisiones',
-      'Página de ganadores y resultados',
       'Integraciones a la medida (API, CRM)',
       'Soporte prioritario',
     ],
@@ -80,7 +78,7 @@ export const steps = [
 export const faqs = [
   {
     q: '¿Cuánto cuesta una página web para rifas?',
-    a: 'Depende de cuántas rifas quieras manejar, si necesitas pagos automáticos y qué funciones adicionales requieras. Escríbeme por WhatsApp y en menos de 24 horas te envío una cotización cerrada, sin costos ocultos.',
+    a: 'Depende de cuántas rifas quieras manejar, si necesitas pagos automáticos y qué funciones adicionales requieras. Escríbeme por WhatsApp y en menos de 24 horas te envío una cotización con el precio exacto, sin costos ocultos.',
   },
   {
     q: '¿En cuánto tiempo está lista mi página de rifas?',

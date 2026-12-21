@@ -1,4 +1,4 @@
-import { Bike } from 'lucide-react'
+import { Car } from 'lucide-react'
 import { site, waLink } from '../config'
 
 // Así se ve una rifa en el celular del comprador (ejemplo)
@@ -8,9 +8,9 @@ function RifaPreview() {
       <div className="rounded-[30px] bg-ink p-2.5 shadow-lift">
         <div className="overflow-hidden rounded-[22px] bg-white">
           <div className="relative bg-brand px-5 pb-5 pt-8 text-white">
-            <Bike size={70} strokeWidth={1.3} className="absolute right-4 top-6 text-white/85" aria-hidden="true" />
+            <Car size={70} strokeWidth={1.3} className="absolute right-4 top-6 text-white/85" aria-hidden="true" />
             <p className="text-[12px] font-medium text-white/80">Premio mayor</p>
-            <p className="display mt-1 text-[34px] leading-[0.9]">Moto 0 km<br />+ SOAT</p>
+            <p className="display mt-1 text-[34px] leading-[0.9]">Camioneta<br />+ moto 0 km</p>
             <p className="mt-3 text-[12px] text-white/80">Juega el 27 de diciembre con la Lotería de Medellín</p>
           </div>
           <div className="p-5">
@@ -45,8 +45,8 @@ export default function Hero() {
           </h1>
 
           <p className="lead mt-7 max-w-xl">
-            Hago páginas de rifas para emprendedores y fundaciones en {site.countryName}. Tus clientes compran desde el celular,
-            reciben sus números al azar o escogen los suyos, y pagan por PSE o con transferencia a Nequi. Tú ves las ventas desde tu panel.
+            Diseño páginas web para rifas online en {site.countryName}. Tus compradores entran desde el celular, reciben números
+            al azar o escogen los suyos y pagan por PSE o transferencia a Nequi. Tú controlas cada venta desde tu panel.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -55,7 +55,7 @@ export default function Hero() {
           </div>
 
           <p className="mt-10 max-w-xl border-t border-ink/15 pt-5 text-[14px] text-ink-mute">
-            Hecho en {site.city}. Tu página queda lista en {site.deliveryDays} días hábiles, con precio cerrado y en tu propio dominio.
+            Hecho en {site.city}. Tu página queda lista en {site.deliveryDays} días hábiles, con tu marca y en tu propio dominio.
           </p>
         </div>
 

@@ -8,8 +8,8 @@ export default function About() {
         <div className="lg:col-span-5 lg:col-start-8">
           <div className="space-y-4 text-[17px] leading-relaxed text-ink-soft">
             <p>
-              Soy desarrollador web en {site.city} y hago plataformas de rifas y sorteos para emprendedores,
-              fundaciones y empresas de toda {site.countryName}.
+              Soy desarrollador web en {site.city} y hago plataformas de rifas y sorteos online para riferos
+              y empresas de sorteos de toda {site.countryName}.
             </p>
             <p>
               Hablas directamente conmigo, sin intermediarios. Te explico cada paso sin palabras técnicas y sigo pendiente

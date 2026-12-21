@@ -17,8 +17,8 @@ export default function WhyOwnSite() {
             Separas números, revisas pantallazos uno por uno y a las 11 de la noche sigues anotando en el cuaderno quién pagó.
           </p>
           <p className="lead mt-4">
-            Con tu página, el comprador elige cuántos números quiere, paga y recibe sus números en el correo o por WhatsApp.
-            Tú no tienes que confirmar nada a mano y nunca se repite un número.
+            Con tu propia página, el comprador elige sus números y paga en línea. Cada venta queda registrada y los números
+            vendidos se bloquean solos, así nunca se repiten y ya no tienes que llevar la cuenta tú mismo.
           </p>
         </div>
 
