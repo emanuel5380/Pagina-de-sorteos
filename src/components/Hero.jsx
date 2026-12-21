@@ -14,7 +14,7 @@ function RifaPreview() {
             <p className="mt-3 text-[12px] text-white/80">Juega el 27 de diciembre con la Lotería de Medellín</p>
           </div>
           <div className="p-5">
-            <div className="flex justify-between text-[12px]"><span className="text-ink-mute">6.842 de 10.000 vendidos</span><span className="num">68%</span></div>
+            <div className="flex justify-between text-[12px]"><span className="text-ink-mute">68.420 de 100.000 vendidos</span><span className="num">68%</span></div>
             <div className="mt-1.5 h-1.5 rounded-full bg-canvas-2"><div className="h-full w-[68%] rounded-full bg-ink" /></div>
             <p className="mt-5 text-[13px] font-medium">¿Cuántos números quieres?</p>
             <div className="mt-2 grid grid-cols-4 gap-1.5">
@@ -41,12 +41,12 @@ export default function Hero() {
       <div className="wrap grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h1 className="display text-[clamp(3.2rem,8vw,6.4rem)] leading-[0.9]">
-            Tu propia página web de rifas, <span className="text-brand">lista para vender.</span>
+            Tu página de rifas, <span className="text-brand">lista para vender en grande.</span>
           </h1>
 
           <p className="lead mt-7 max-w-xl">
-            Diseño páginas web para rifas online en {site.countryName}. Tus compradores entran desde el celular, reciben números
-            al azar o escogen los suyos y pagan por PSE o transferencia a Nequi. Tú controlas cada venta desde tu panel.
+            Páginas web para rifas online en {site.countryName}, de hasta 6 cifras, que no se caen con miles de compras, y una
+            pasarela que conoce el negocio de las rifas. Tus compradores pagan desde el celular y tú controlas cada venta desde tu panel.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">

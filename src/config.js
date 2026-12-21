@@ -32,7 +32,7 @@ export const waLink = (text = 'Hola, quiero cotizar una página web para mis rif
 export const seo = {
   title: 'Diseño de Páginas Web para Rifas y Sorteos Online en Colombia | ' + site.brand,
   description:
-    'Desarrollo páginas web para rifas con números al azar o a elección, pagos por PSE o transferencia a Nequi, búsqueda del ganador por número, premios anticipados y panel administrativo. Cotiza por WhatsApp.',
+    'Páginas web para rifas de hasta 6 cifras que no se caen con miles de compras. Números al azar o a elección, pagos por PSE con una pasarela que acepta rifas y panel administrativo. Planes desde $990.000.',
   keywords:
-    'página web para rifas, diseño de páginas web de rifas, páginas web para rifas y sorteos, software para rifas online, plataforma de rifas, crear página de rifas, rifas online Colombia, vender rifas por internet, rifas con Nequi, rifas con PSE, rifas al azar, rifas con números aleatorios, rifas de 4 cifras, página de sorteos, desarrollador de páginas de rifas, rifas Medellín',
+    'página web para rifas, diseño de páginas web de rifas, páginas web para rifas y sorteos, software para rifas online, plataforma de rifas, crear página de rifas, rifas online Colombia, vender rifas por internet, rifas con Nequi, rifas con PSE, rifas al azar, rifas con números aleatorios, rifas de 4 cifras, rifas de 5 cifras, rifas de 6 cifras, pasarela de pagos para rifas, página de sorteos, desarrollador de páginas de rifas, rifas Medellín',
 }

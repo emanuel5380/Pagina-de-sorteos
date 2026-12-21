@@ -35,6 +35,12 @@ function structuredData() {
         itemListElement: plans.map((p) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: `Página web para rifas — ${p.name}`, description: p.desc },
+          priceCurrency: 'COP',
+          ...(p.setupValue ? { price: p.setupValue } : {}),
+          priceSpecification: [
+            ...(p.setupValue ? [{ '@type': 'PriceSpecification', price: p.setupValue, priceCurrency: 'COP', name: 'Implementación' }] : []),
+            { '@type': 'UnitPriceSpecification', price: p.monthlyValue, priceCurrency: 'COP', unitCode: 'MON', name: 'Mensualidad' },
+          ],
         })),
       },
     },

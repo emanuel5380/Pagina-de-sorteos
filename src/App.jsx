@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import WhyOwnSite from './components/WhyOwnSite'
+import Gateway from './components/Gateway'
 import Features from './components/Features'
 import Demo from './components/Demo'
 import Plans from './components/Plans'
@@ -18,6 +19,7 @@ export default function App() {
       <main>
         <Hero />
         <WhyOwnSite />
+        <Gateway />
         <Features />
         <Demo />
         <Plans />

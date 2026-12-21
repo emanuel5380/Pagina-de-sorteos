@@ -7,22 +7,24 @@ const fmt = (n) => '$' + n.toLocaleString('es-CO')
 const pad = (n, d = 2) => String(n).padStart(d, '0')
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* ─────────── Modo AL AZAR (4 cifras, el sistema asigna) ─────────── */
+/* ─────────── Modo AL AZAR (4, 5 o 6 cifras, el sistema asigna) ─────────── */
 const PACKS = [
   { qty: 1, price: 5000 },
   { qty: 3, price: 14000, tag: '-7%' },
   { qty: 5, price: 22000, tag: '-12%' },
   { qty: 10, price: 40000, tag: 'Más vendido' },
 ]
-const BASE_SOLD = 6420 // de 10.000
+const DIGITS = [4, 5, 6]
+const SOLD_SHARE = 0.642 // porcentaje ya vendido en la rifa demo
 
 // Un número que "rueda" como un rodillo de lotería antes de quedarse quieto
 function RollingNumber({ value, delay }) {
-  const [shown, setShown] = useState(reduceMotion() ? value : '0000')
+  const d = value.length
+  const [shown, setShown] = useState(reduceMotion() ? value : '0'.repeat(d))
   const [done, setDone] = useState(reduceMotion())
   useEffect(() => {
     if (reduceMotion()) return
-    const iv = setInterval(() => setShown(pad(Math.floor(Math.random() * 10000), 4)), 55)
+    const iv = setInterval(() => setShown(pad(Math.floor(Math.random() * 10 ** d), d)), 55)
     const t = setTimeout(() => { clearInterval(iv); setShown(value); setDone(true) }, 650 + delay)
     return () => { clearInterval(iv); clearTimeout(t) }
   }, [value, delay])
@@ -35,6 +37,7 @@ function RollingNumber({ value, delay }) {
 }
 
 function RandomMode() {
+  const [digits, setDigits] = useState(5)
   const [pack, setPack] = useState(PACKS[1])
   const [draw, setDraw] = useState(null) // { id, numbers }
   const taken = useRef(new Set())
@@ -42,17 +45,31 @@ function RandomMode() {
   const buy = () => {
     const nums = []
     while (nums.length < pack.qty) {
-      const n = pad(Math.floor(Math.random() * 10000), 4)
+      const n = pad(Math.floor(Math.random() * 10 ** digits), digits)
       if (!taken.current.has(n) && !nums.includes(n)) nums.push(n)
     }
     nums.forEach((n) => taken.current.add(n))
     setDraw({ id: Date.now(), numbers: nums, price: pack.price })
   }
-  const sold = BASE_SOLD + taken.current.size
+  const changeDigits = (d) => { setDigits(d); setDraw(null); taken.current = new Set() }
+  const total = 10 ** digits
+  const sold = Math.round(total * SOLD_SHARE) + taken.current.size
 
   return (
     <>
-      <Progress label="Rifa demo · 4 cifras" value={sold} total={10000} />
+      <div className="mb-5 flex items-center gap-3 px-1">
+        <p className="text-[13px] font-medium text-ink-mute">Tamaño de la rifa</p>
+        <div className="flex gap-1.5" role="radiogroup" aria-label="Cifras de la rifa">
+          {DIGITS.map((d) => (
+            <button key={d} type="button" role="radio" aria-checked={digits === d} onClick={() => changeDigits(d)}
+              className={`rounded-md border px-3 py-1.5 font-mono text-[12px] font-bold transition-colors ${
+                digits === d ? 'border-ink bg-ink text-white' : 'border-ink/15 bg-white hover:border-ink/40'}`}>
+              {d} cifras
+            </button>
+          ))}
+        </div>
+      </div>
+      <Progress label={`Rifa demo · ${total.toLocaleString('es-CO')} números`} value={sold} total={total} />
 
       <p className="mt-6 px-1 text-[13px] font-medium text-ink-mute">1 · ¿Cuántos números quieres?</p>
       <div className="mt-3 grid grid-cols-4 gap-2" role="radiogroup" aria-label="Paquete de números">
