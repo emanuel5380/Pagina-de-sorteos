@@ -6,10 +6,10 @@
 export const site = {
   // Nombre de tu marca / estudio
   brand: 'RifaWeb Pro',
-  // Tu nombre como desarrollador (aparece en "Sobre mí" y en el Schema)
-  owner: 'Tu Nombre',
+  // Tu nombre como desarrollador (solo para el Schema). Déjalo '' para no mostrarlo.
+  owner: '',
   // Dominio final SIN barra al final
-  url: 'https://paginasderifas.com',
+  url: 'https://www.rifawebpro.com',
   // WhatsApp en formato internacional sin "+" ni espacios
   whatsapp: '573053294354',
   // Teléfono para mostrar

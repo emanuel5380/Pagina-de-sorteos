@@ -20,7 +20,7 @@ function structuredData() {
       priceRange: '$$',
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: site.country },
       areaServed: { '@type': 'Country', name: site.countryName },
-      founder: { '@type': 'Person', name: site.owner, jobTitle: 'Desarrollador web especializado en plataformas de rifas' },
+      ...(site.owner ? { founder: { '@type': 'Person', name: site.owner, jobTitle: 'Desarrollador web especializado en plataformas de rifas' } } : {}),
       ...(sameAs.length ? { sameAs } : {}),
     },
     {
@@ -76,7 +76,7 @@ function siteSeo() {
         .replace(/%TITLE%/g, esc(seo.title))
         .replace(/%DESCRIPTION%/g, esc(seo.description))
         .replace(/%KEYWORDS%/g, esc(seo.keywords))
-        .replace(/%OWNER%/g, esc(site.owner))
+        .replace(/%OWNER%/g, esc(site.owner || site.brand))
         .replace(/%BRAND%/g, esc(site.brand))
         .replace(/%URL%/g, site.url)
         .replace('<!--json-ld-->', `<script type="application/ld+json">\n${structuredData()}\n</script>`)

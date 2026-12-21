@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "pagina-de-sorteos.vercel.app" }],
+      "destination": "https://www.rifawebpro.com/:path*",
+      "permanent": true
+    }
+  ]
+}
