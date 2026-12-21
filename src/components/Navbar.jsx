@@ -61,7 +61,7 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-dark !px-5 !py-2.5 !text-[14px]">Cotizar</a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-dark !px-5 !py-2.5 !text-[14px]">WhatsApp</a>
           </li>
         </ul>
 
@@ -75,7 +75,7 @@ export default function Navbar() {
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="display block border-b border-ink/10 py-3 text-[28px]">{l.label}</a>
           ))}
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-brand mt-5 w-full">Cotizar por WhatsApp</a>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-brand mt-5 w-full">Hablar por WhatsApp</a>
         </div>
       )}
     </header>

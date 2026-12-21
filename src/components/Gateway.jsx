@@ -19,7 +19,7 @@ export default function Gateway() {
               <span className="num text-brand">$18.460.000</span>
             </div>
           </div>
-          <figcaption className="mt-3 text-[13px] text-ink-mute">Lo que le llega a muchos riferos un sábado en la noche.</figcaption>
+          <figcaption className="mt-3 text-[13px] text-ink-mute">Ilustración. Lo que le llega a muchos riferos un sábado en la noche.</figcaption>
         </figure>
 
         <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
@@ -29,9 +29,10 @@ export default function Gateway() {
             a veces con la plata adentro.
           </p>
           <p className="lead mt-4">
-            Nosotros trabajamos con una pasarela que conoce el negocio: tu cuenta se aprueba sabiendo lo que vendes, y la
+            Trabajo con una pasarela que conoce el negocio: tu cuenta se aprueba sabiendo lo que vendes, y la
             plata llega directo a tu cuenta.
           </p>
+          <a href="#planes" className="link mt-8 inline-block text-[16px]">Ver planes y precios</a>
         </div>
       </div>
     </section>

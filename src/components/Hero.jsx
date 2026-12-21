@@ -7,7 +7,8 @@ function RifaPreview() {
     <figure className="mx-auto w-full max-w-[340px]">
       <div className="rounded-[30px] bg-ink p-2.5 shadow-lift">
         <div className="overflow-hidden rounded-[22px] bg-white">
-          <div className="relative bg-brand px-5 pb-5 pt-8 text-white">
+          <p className="bg-gold px-4 py-1.5 text-center text-[11px] font-semibold text-ink">Ejemplo · No es una rifa real</p>
+          <div className="relative bg-brand px-5 pb-5 pt-6 text-white">
             <Car size={70} strokeWidth={1.3} className="absolute right-4 top-6 text-white/85" aria-hidden="true" />
             <p className="text-[12px] font-medium text-white/80">Premio mayor</p>
             <p className="display mt-1 text-[34px] leading-[0.9]">Camioneta<br />+ moto 0 km</p>
@@ -30,7 +31,7 @@ function RifaPreview() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 text-center text-[13px] text-ink-mute">Ejemplo de una rifa vista desde el celular</figcaption>
+      <figcaption className="mt-4 text-center text-[13px] text-ink-mute">Así ven tus compradores una rifa en el celular</figcaption>
     </figure>
   )
 }
@@ -50,9 +51,14 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-brand">Cotizar por WhatsApp</a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-brand">Hablar por WhatsApp</a>
             <a href="#demo" className="link text-[15px]">Probar la demo</a>
           </div>
+
+          <p className="mt-6 text-[15px] text-ink-soft">
+            Desde <strong className="font-semibold text-ink">$990.000 + $99.000 al mes</strong> ·{' '}
+            <a href="#planes" className="link">Ver planes y precios</a>
+          </p>
 
           <p className="mt-10 max-w-xl border-t border-ink/15 pt-5 text-[14px] text-ink-mute">
             Hecho en {site.city}. Tu página queda lista en {site.deliveryDays} días hábiles, con tu marca y en tu propio dominio.

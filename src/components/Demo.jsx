@@ -205,6 +205,7 @@ export default function Demo() {
             ))}
           </div>
           {mode === 'azar' ? <RandomMode /> : <PickMode />}
+          <p className="mt-4 text-center text-[12px] text-ink-mute">Simulación. No es una rifa real y no se cobra nada.</p>
         </div>
       </div>
     </section>

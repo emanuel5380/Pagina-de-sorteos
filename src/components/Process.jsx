@@ -5,7 +5,7 @@ export default function Process() {
   return (
     <section id="proceso" className="bg-canvas-2 py-20 lg:py-24" aria-labelledby="proceso-titulo">
       <div className="wrap">
-        <SectionHead id="proceso-titulo" title="Cómo trabajamos." />
+        <SectionHead id="proceso-titulo" title="Cómo trabajo contigo." />
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {steps.map((s, i) => (
             <li key={s.title}>

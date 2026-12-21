@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { plans } from '../data'
+import { plans, compare } from '../data'
 import { waLink } from '../config'
 import SectionHead from './SectionHead'
 
@@ -45,7 +45,27 @@ export default function Plans() {
             )
           })}
         </div>
-        <p className="mt-8 text-[14px] text-ink-mute">La cuenta de la pasarela queda a tu nombre. Tú recibes la plata directo; nosotros nunca la tocamos.</p>
+        <div className="mt-14 hidden overflow-x-auto md:block">
+          <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+            <caption className="mb-4 text-left text-[18px] font-semibold">Compara los planes</caption>
+            <thead>
+              <tr className="border-b-2 border-ink">
+                <th scope="col" className="py-3 pr-4 font-medium text-ink-mute"><span className="sr-only">Característica</span></th>
+                {plans.map((p) => <th key={p.name} scope="col" className="py-3 pr-4 font-semibold">{p.name}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {compare.map(([label, ...vals]) => (
+                <tr key={label} className="border-b border-ink/15">
+                  <th scope="row" className="py-3 pr-4 font-medium text-ink-mute">{label}</th>
+                  {vals.map((v, i) => <td key={i} className={`py-3 pr-4 ${v === '—' ? 'text-ink/30' : 'text-ink'}`}>{v}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="mt-8 text-[14px] text-ink-mute">La cuenta de la pasarela queda a tu nombre. Tú recibes la plata directo; yo nunca la toco.</p>
       </div>
     </section>
   )

@@ -11,7 +11,7 @@ export default function CTA() {
           <p className="text-[17px] leading-relaxed text-white/85">
             Cuéntame tu idea por WhatsApp. Te respondo en menos de 24 horas y en pocos días estás vendiendo.
           </p>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn mt-6 bg-white text-ink hover:bg-gold">Cotizar por WhatsApp</a>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn mt-6 bg-white text-ink hover:bg-gold">Hablar por WhatsApp</a>
         </div>
       </div>
     </section>

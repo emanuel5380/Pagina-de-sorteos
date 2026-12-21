@@ -3,14 +3,14 @@
 
 export const features = [
   { icon: 'Shuffle', title: 'Al azar o a elección', text: 'Tú decides cómo vendes: el sistema asigna números aleatorios sin repetir, o le muestras la tabla al comprador para que escoja los suyos. Lo configuras en cada rifa.' },
-  { icon: 'Package', title: 'Paquetes de números', text: 'Vende combos de 3, 5 o 10 números con precio especial. Funciona con rifas de 2 hasta 6 cifras y sube el valor de cada compra.' },
-  { icon: 'Zap', title: 'Premios instantáneos', text: 'Números con premio inmediato y control de probabilidad, para que la venta siga viva mientras llega el sorteo.' },
-  { icon: 'Gauge', title: 'Hecho para alto volumen', text: 'Miles de órdenes al día sin que la página se caiga ni se repitan números, incluso en rifas de 5 y 6 cifras.' },
-  { icon: 'CreditCard', title: 'Pagos en línea', text: 'Pagos por PSE con confirmación automática a través de una pasarela, o transferencias a Nequi y Daviplata con comprobante que apruebas en tu panel.' },
+  { icon: 'Package', title: 'Paquetes de números', plan: 'Desde el Profesional', text: 'Vende combos de 3, 5 o 10 números con precio especial. Funciona con rifas de 2 hasta 6 cifras, según tu plan, y sube el valor de cada compra.' },
+  { icon: 'Zap', title: 'Premios instantáneos', plan: 'Plan Empresarial', text: 'Números con premio inmediato y control de probabilidad, para que la venta siga viva mientras llega el sorteo.' },
+  { icon: 'Gauge', title: 'Hecho para alto volumen', plan: 'Plan Empresarial', text: 'Miles de órdenes al día sin que la página se caiga ni se repitan números, incluso en rifas de 5 y 6 cifras.' },
+  { icon: 'CreditCard', title: 'Pagos en línea', text: 'Pagos por PSE con confirmación automática a través de una pasarela (desde el Profesional), o transferencias a Nequi y Daviplata con comprobante que apruebas en tu panel.' },
   { icon: 'Ticket', title: 'Encuentra al ganador en segundos', text: 'El día del sorteo miras el resultado de la lotería, buscas ese número en tu panel y ves al instante quién lo compró, con su nombre y celular.' },
-  { icon: 'Gift', title: 'Premios anticipados', text: 'Anuncia premios intermedios con su fecha para mantener vivas las ventas antes del sorteo principal.' },
+  { icon: 'Gift', title: 'Premios anticipados', plan: 'Desde el Profesional', text: 'Anuncia premios intermedios con su fecha para mantener vivas las ventas antes del sorteo principal.' },
   { icon: 'BarChart3', title: 'Barra de progreso y urgencia', text: 'Porcentaje vendido en tiempo real, cuenta regresiva y etiquetas tipo "¡Últimos números!" que impulsan la compra.' },
-  { icon: 'LayoutDashboard', title: 'Panel administrativo', text: 'Crea rifas, cambia premios, aprueba pagos manuales, exporta ventas a Excel y mira tus reportes desde el celular.' },
+  { icon: 'LayoutDashboard', title: 'Panel administrativo', text: 'Crea rifas, cambia premios, aprueba pagos manuales, exporta ventas a Excel (desde el Profesional) y mira tus reportes desde el celular.' },
   { icon: 'Search', title: 'Consulta de boletas', text: 'Cada comprador revisa sus números con su cédula o celular y recibe la confirmación por correo o WhatsApp.' },
 ]
 
@@ -55,7 +55,7 @@ export const plans = [
     desc: 'Para riferos que ya venden bien y quieren automatizar.',
     items: [
       'Todo lo del Esencial, con diseño personalizado',
-      'Te ayudamos a conseguir una pasarela que conoce el negocio de las rifas, sin sorpresas ni cuentas congeladas',
+      'Te ayudo a conseguir una pasarela que conoce el negocio de las rifas, sin sorpresas ni cuentas congeladas',
       'Integración de pagos con confirmación automática (sujeta a aprobación de la pasarela)',
       'Rifas de hasta 5 cifras',
       'Premios anticipados y paquetes de números',
@@ -90,11 +90,23 @@ export const plans = [
   },
 ]
 
+// Tabla comparativa debajo de los planes: [fila, Esencial, Profesional, Empresarial]
+export const compare = [
+  ['Tamaño de la rifa', 'Hasta 4 cifras', 'Hasta 5 cifras', '5 y 6 cifras'],
+  ['Cómo te pagan', 'Comprobante que apruebas', 'PSE automático', 'PSE automático'],
+  ['Pasarela que acepta rifas', '—', 'Te ayudo a conseguirla', 'Con pasarela de respaldo'],
+  ['Paquetes y premios anticipados', '—', 'Sí', 'Sí'],
+  ['Premios instantáneos', '—', '—', 'Sí'],
+  ['Diseño', 'Con tu marca', 'Personalizado', 'Personalizado'],
+  ['Servidor', 'Hosting incluido', 'Configurado para tu rifa', 'Dedicado y monitoreado'],
+  ['Soporte', 'Mantenimiento básico', 'Mantenimiento preventivo', 'Atención prioritaria'],
+]
+
 export const steps = [
   { title: 'Hablamos por WhatsApp', text: 'Me cuentas qué rifas haces, cómo cobras hoy y qué te gustaría automatizar. Te recomiendo el plan que de verdad necesitas.' },
   { title: 'Diseño con tu marca', text: 'Armo tu página con tus colores, logo y premios. Revisas una versión de prueba antes de publicar.' },
-  { title: 'Te conseguimos la pasarela', text: 'Te acompañamos en el trámite con una pasarela que acepta rifas, la conectamos y probamos compras reales de principio a fin.' },
-  { title: 'Lanzamos y te capacito', text: 'Publicamos en tu dominio, te enseño a usar el panel y quedo disponible para soporte.' },
+  { title: 'Te consigo la pasarela', text: 'Te acompaño en el trámite con una pasarela que acepta rifas, la conecto y pruebo compras reales de principio a fin.' },
+  { title: 'Lanzamos y te capacito', text: 'Publico la página en tu dominio, te enseño a usar el panel y quedo disponible para soporte.' },
 ]
 
 export const faqs = [
@@ -104,7 +116,7 @@ export const faqs = [
   },
   {
     q: '¿En cuánto tiempo está lista mi página de rifas?',
-    a: 'El plan Esencial queda listo en pocos días hábiles. El Profesional depende también de que la pasarela apruebe tu cuenta, y siempre incluye pruebas de compra reales antes del lanzamiento. El Empresarial toma un poco más porque montamos la infraestructura según tu volumen.',
+    a: 'El plan Esencial queda listo en pocos días hábiles. El Profesional depende también de que la pasarela apruebe tu cuenta, y siempre incluye pruebas de compra reales antes del lanzamiento. El Empresarial toma un poco más porque monto la infraestructura según tu volumen.',
   },
   {
     q: '¿Los números se asignan al azar o el cliente los escoge?',
@@ -112,7 +124,7 @@ export const faqs = [
   },
   {
     q: '¿Qué medios de pago puedo recibir?',
-    a: 'En línea, pagos por PSE con confirmación automática mediante una pasarela a tu nombre; es el medio que normalmente aprueban las pasarelas para rifas. Trabajamos con una pasarela que conoce el negocio, así tu cuenta se aprueba sabiendo lo que vendes. También puedes recibir transferencias a Nequi, Daviplata o cuenta bancaria con comprobante, que apruebas desde tu panel.',
+    a: 'En línea, pagos por PSE con confirmación automática mediante una pasarela a tu nombre; es el medio que normalmente aprueban las pasarelas para rifas. Trabajo con una pasarela que conoce el negocio, así tu cuenta se aprueba sabiendo lo que vendes. También puedes recibir transferencias a Nequi, Daviplata o cuenta bancaria con comprobante, que apruebas desde tu panel.',
   },
   {
     q: '¿Cómo se sabe quién ganó la rifa?',
@@ -124,11 +136,11 @@ export const faqs = [
   },
   {
     q: '¿Necesito algún permiso para hacer rifas en Colombia?',
-    a: 'Sí. Las rifas en Colombia están reguladas: según su alcance debes tramitar autorización ante la alcaldía o ante Coljuegos. Yo me encargo de la parte tecnológica y te oriento para que tu página muestre la información legal que corresponda. Antes de conectar la pasarela te pedimos la autorización de tu rifa, porque la pasarela también la va a solicitar.',
+    a: 'Sí. Las rifas en Colombia están reguladas: según su alcance debes tramitar autorización ante la alcaldía o ante Coljuegos. Yo me encargo de la parte tecnológica y te oriento para que tu página muestre la información legal que corresponda. Antes de conectar la pasarela te pido la autorización de tu rifa, porque la pasarela también la va a solicitar.',
   },
   {
     q: '¿Y si la pasarela me congela la cuenta?',
-    a: 'Muchas pasarelas comerciales tratan las rifas como riesgo alto y congelan la cuenta cuando detectan la actividad. Por eso trabajamos con una pasarela que conoce el negocio y aprueba tu cuenta sabiendo lo que vendes. En el plan Empresarial además dejamos una pasarela de respaldo: si una falla, sigues vendiendo.',
+    a: 'Muchas pasarelas comerciales tratan las rifas como riesgo alto y congelan la cuenta cuando detectan la actividad. Por eso trabajo con una pasarela que conoce el negocio y aprueba tu cuenta sabiendo lo que vendes. En el plan Empresarial además dejo una pasarela de respaldo: si una falla, sigues vendiendo.',
   },
   {
     q: '¿Qué incluye la mensualidad?',
@@ -140,7 +152,7 @@ export const faqs = [
   },
   {
     q: 'Si dejo de pagar, ¿de quién son el dominio y los datos?',
-    a: 'Tuyos. El dominio queda registrado a tu nombre y la cuenta de la pasarela también. Si decides irte, te entregamos la base de datos de tus compradores y ventas.',
+    a: 'Tuyos. El dominio queda registrado a tu nombre y la cuenta de la pasarela también. Si decides irte, te entrego la base de datos de tus compradores y ventas.',
   },
   {
     q: '¿La página aparece en Google?',
