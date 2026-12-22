@@ -64,8 +64,9 @@ function structuredData() {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
 }
 
-// Código oficial de instalación de Google Tag Manager
-const gtmHead = (id) => `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');</script>`
+// Google Tag Manager. Mismo contenedor y misma capa de datos que el código oficial, pero
+// se descarga cuando la página ya cargó (o al primer toque) para no frenar la entrada.
+const gtmHead = (id) => `<script>(function(w,d,i){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var ok,ev=['pointerdown','keydown','scroll'];function go(){if(ok)return;ok=1;ev.forEach(function(e){w.removeEventListener(e,go)});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.addEventListener('load',function(){w.requestIdleCallback?w.requestIdleCallback(go,{timeout:2000}):setTimeout(go,500)})})(window,document,'${id}');</script>`
 const gtmBody = (id) => `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`
 
 function siteSeo() {

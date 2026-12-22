@@ -1,3 +1,16 @@
+/* Fuentes propias, recortadas a los caracteres y pesos que usa la página.
+   Si algún día se usa otro peso de Archivo o Geist Mono, hay que volver a generarlas. */
+@font-face { font-family: 'Archivo'; src: url('./fonts/archivo-800-condensada.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('./fonts/geist-400-700.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('./fonts/geist-mono-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* Letra de respaldo con las mismas medidas, para que el texto no salte al cargar la fuente.
+   Roboto es la de Android; Arial, la de Windows, Mac y iPhone. */
+@font-face { font-family: 'Geist Respaldo A'; src: local('Roboto'); size-adjust: 102.5%; ascent-override: 98.05%; descent-override: 28.78%; line-gap-override: 0%; }
+@font-face { font-family: 'Geist Respaldo B'; src: local('Arial'); size-adjust: 101.66%; ascent-override: 98.86%; descent-override: 29.02%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Respaldo A'; src: local('Roboto Bold'), local('Roboto'); font-weight: 800; size-adjust: 82.69%; ascent-override: 106.18%; descent-override: 25.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Respaldo B'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 800; size-adjust: 78.21%; ascent-override: 112.26%; descent-override: 26.85%; line-gap-override: 0%; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

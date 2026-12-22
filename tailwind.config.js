@@ -10,8 +10,8 @@ export default {
         gold: { DEFAULT: '#F2B705', soft: '#FBE7A6' },
       },
       fontFamily: {
-        sans: ['Geist', 'system-ui', 'sans-serif'],
-        display: ['Archivo', 'Geist', 'sans-serif'],
+        sans: ['Geist', '"Geist Respaldo A"', '"Geist Respaldo B"', 'system-ui', 'sans-serif'],
+        display: ['Archivo', '"Archivo Respaldo A"', '"Archivo Respaldo B"', 'Geist', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
