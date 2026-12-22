@@ -94,7 +94,7 @@ function Ticket({ on, numbers, next }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[12px] text-ink-soft">Al comprador le llegan por WhatsApp.</p>
+      <p className="mt-3 text-[12px] text-ink-soft">Al comprador le llegan al correo.</p>
       <button type="button" onClick={next} className={`${btn} mt-auto bg-ink text-white hover:bg-ink-soft`}>Ver la venta en el panel</button>
     </div>
   )
