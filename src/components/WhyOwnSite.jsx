@@ -28,7 +28,7 @@ export default function WhyOwnSite() {
               {chat.map(([who, t, h], i) => (
                 <li key={i} className={`flex ${who === 'out' ? 'justify-end' : ''}`}>
                   <span className={`max-w-[85%] rounded-lg px-3 py-2 text-[14px] shadow-[0_1px_0_rgba(0,0,0,.08)] ${who === 'out' ? 'bg-[#D9FDD3]' : 'bg-white'}`}>
-                    {t}<span className="ml-3 align-bottom text-[10px] text-ink-mute">{h}</span>
+                    {t}<span className="ml-3 align-bottom text-[12px] text-ink-mute">{h}</span>
                   </span>
                 </li>
               ))}

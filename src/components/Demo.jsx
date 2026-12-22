@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Shuffle, RotateCcw, Sparkles } from 'lucide-react'
+import { Shuffle, RotateCcw } from 'lucide-react'
 import { waLink } from '../config'
 import SectionHead from './SectionHead'
 
@@ -12,7 +12,7 @@ const PACKS = [
   { qty: 1, price: 5000 },
   { qty: 3, price: 14000, tag: '-7%' },
   { qty: 5, price: 22000, tag: '-12%' },
-  { qty: 10, price: 40000, tag: 'Más vendido' },
+  { qty: 10, price: 40000, tag: '-20%' },
 ]
 const DIGITS = [4, 5, 6]
 const SOLD_SHARE = 0.642 // porcentaje ya vendido en la rifa demo
@@ -57,19 +57,19 @@ function RandomMode() {
 
   return (
     <>
-      <div className="mb-5 flex items-center gap-3 px-1">
+      <div className="mb-5 flex flex-col gap-2 px-1 sm:flex-row sm:items-center sm:gap-3">
         <p className="text-[13px] font-medium text-ink-mute">Tamaño de la rifa</p>
         <div className="flex gap-1.5" role="radiogroup" aria-label="Cifras de la rifa">
           {DIGITS.map((d) => (
             <button key={d} type="button" role="radio" aria-checked={digits === d} onClick={() => changeDigits(d)}
-              className={`rounded-md border px-3 py-1.5 font-mono text-[12px] font-bold transition-colors ${
+              className={`whitespace-nowrap rounded-md border px-3 py-2 font-mono text-[12px] font-bold transition-colors ${
                 digits === d ? 'border-ink bg-ink text-white' : 'border-ink/15 bg-white hover:border-ink/40'}`}>
               {d} cifras
             </button>
           ))}
         </div>
       </div>
-      <Progress label={`Rifa demo · ${total.toLocaleString('es-CO')} números`} value={sold} total={total} />
+      <Progress label={`Rifa de ${total.toLocaleString('es-CO')} números`} value={sold} total={total} />
 
       <p className="mt-6 px-1 text-[13px] font-medium text-ink-mute">1 · ¿Cuántos números quieres?</p>
       <div className="mt-3 grid grid-cols-4 gap-2" role="radiogroup" aria-label="Paquete de números">
@@ -77,21 +77,18 @@ function RandomMode() {
           const on = p.qty === pack.qty
           return (
             <button key={p.qty} type="button" role="radio" aria-checked={on} onClick={() => setPack(p)}
-              className={`relative rounded-lg border px-2 pb-3 pt-4 text-center transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.96] ${
+              className={`rounded-lg border px-1 py-3 text-center transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.96] ${
                 on ? 'border-ink bg-ink text-white' : 'border-ink/15 bg-white hover:border-ink/40'}`}>
-              {p.tag && (
-                <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${
-                  p.qty === 10 ? 'bg-brand text-white' : 'bg-gold text-ink'}`}>{p.tag}</span>
-              )}
               <span className="block text-2xl font-semibold leading-none">{p.qty}</span>
-              <span className={`mt-1 block font-mono text-[10px] ${on ? 'text-white/70' : 'text-ink-mute'}`}>{fmt(p.price)}</span>
+              <span className={`mt-1 block text-[12px] tabular-nums ${on ? 'text-white/80' : 'text-ink-mute'}`}>{fmt(p.price)}</span>
+              <span className={`mt-0.5 block text-[12px] font-semibold ${on ? 'text-gold' : 'text-brand-dark'}`}>{p.tag || '\u00a0'}</span>
             </button>
           )
         })}
       </div>
 
       <button type="button" onClick={buy} className="btn-dark mt-4 w-full">
-        <Sparkles size={16} /> Comprar y asignar mis números
+        Comprar y asignar mis números
       </button>
 
       <p className="mt-6 px-1 text-[13px] font-medium text-ink-mute">2 · Tus números de la suerte</p>
@@ -127,7 +124,7 @@ function PickMode() {
           return (
             <button key={n} type="button" disabled={isSold} onClick={() => toggle(n)} aria-pressed={on}
               aria-label={`Número ${pad(n)}${isSold ? ', vendido' : ''}`}
-              className={`aspect-square rounded-full font-mono text-[10px] font-bold transition-[transform,background-color,color] duration-150 ease-out sm:text-[12px] ${
+              className={`aspect-square rounded-full font-mono text-[12px] font-bold transition-[transform,background-color,color] duration-150 ease-out ${
                 isSold ? 'cursor-not-allowed bg-canvas text-ink/25'
                   : on ? 'scale-110 bg-gold text-ink shadow-[0_4px_12px_-2px_rgba(255,194,61,0.6)]'
                   : 'bg-white text-ink hover:bg-ink hover:text-white active:scale-90'
@@ -151,8 +148,8 @@ function Progress({ label, value, total }) {
   const pct = Math.min(100, (value / total) * 100)
   return (
     <div className="px-1">
-      <div className="flex items-baseline justify-between">
-        <p className="text-[17px] font-semibold tracking-[-0.02em]">{label}</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="text-[15px] font-semibold tracking-[-0.02em] sm:text-[17px]">{label}</p>
         <p className="font-mono text-[12px] font-bold tabular-nums">{Math.round(pct)}% vendido</p>
       </div>
       <div className="mt-2 h-1.5 rounded-full bg-canvas-2">
@@ -195,11 +192,11 @@ export default function Demo() {
 
         <div className="rounded-xl bg-canvas p-4 text-ink sm:p-6 lg:col-span-6 lg:col-start-7">
           {/* Selector de modo con indicador deslizante */}
-          <div className="relative mb-6 grid grid-cols-2 rounded-full bg-canvas p-1" role="tablist" aria-label="Modo de venta">
+          <div className="relative mb-6 grid grid-cols-2 rounded-full bg-canvas-2 p-1" role="tablist" aria-label="Modo de venta">
             <span className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-sm transition-transform duration-300 ease-out ${mode === 'tabla' ? 'translate-x-full' : ''}`} aria-hidden="true" />
             {MODES.map((m) => (
               <button key={m.id} type="button" role="tab" aria-selected={mode === m.id} onClick={() => setMode(m.id)}
-                className={`relative rounded-full py-2.5 text-[14px] font-semibold transition-colors ${mode === m.id ? 'text-ink' : 'text-ink-mute hover:text-ink'}`}>
+                className={`relative rounded-full py-2.5 text-[14px] font-semibold transition-colors ${mode === m.id ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}>
                 {m.label}
               </button>
             ))}

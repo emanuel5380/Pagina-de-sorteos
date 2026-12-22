@@ -2,16 +2,12 @@
 // vite.config.js para generar el Schema FAQPage en el HTML.
 
 export const features = [
-  { icon: 'Shuffle', title: 'Al azar o a elección', text: 'Tú decides cómo vendes: el sistema asigna números aleatorios sin repetir, o le muestras la tabla al comprador para que escoja los suyos. Lo configuras en cada rifa.' },
-  { icon: 'Package', title: 'Paquetes de números', plan: 'Desde el Profesional', text: 'Vende combos de 3, 5 o 10 números con precio especial. Funciona con rifas de 2 hasta 6 cifras, según tu plan, y sube el valor de cada compra.' },
-  { icon: 'Zap', title: 'Premios instantáneos', plan: 'Plan Empresarial', text: 'Números con premio inmediato y control de probabilidad, para que la venta siga viva mientras llega el sorteo.' },
-  { icon: 'Gauge', title: 'Hecho para alto volumen', plan: 'Plan Empresarial', text: 'Miles de órdenes al día sin que la página se caiga ni se repitan números, incluso en rifas de 5 y 6 cifras.' },
-  { icon: 'CreditCard', title: 'Pagos en línea', text: 'Pagos por PSE con confirmación automática a través de una pasarela (desde el Profesional), o transferencias a Nequi y Daviplata con comprobante que apruebas en tu panel.' },
-  { icon: 'Ticket', title: 'Encuentra al ganador en segundos', text: 'El día del sorteo miras el resultado de la lotería, buscas ese número en tu panel y ves al instante quién lo compró, con su nombre y celular.' },
-  { icon: 'Gift', title: 'Premios anticipados', plan: 'Desde el Profesional', text: 'Anuncia premios intermedios con su fecha para mantener vivas las ventas antes del sorteo principal.' },
-  { icon: 'BarChart3', title: 'Barra de progreso y urgencia', text: 'Porcentaje vendido en tiempo real, cuenta regresiva y etiquetas tipo "¡Últimos números!" que impulsan la compra.' },
-  { icon: 'LayoutDashboard', title: 'Panel administrativo', text: 'Crea rifas, cambia premios, aprueba pagos manuales, exporta ventas a Excel (desde el Profesional) y mira tus reportes desde el celular.' },
-  { icon: 'Search', title: 'Consulta de boletas', text: 'Cada comprador revisa sus números con su cédula o celular y recibe la confirmación por correo o WhatsApp.' },
+  { title: 'Al azar o a elección', text: 'El sistema asigna los números sin repetir, o el comprador escoge los suyos en la tabla. Lo decides en cada rifa.' },
+  { title: 'Pagos en línea', text: 'Transferencias a Nequi y Daviplata con comprobante que apruebas en tu panel, o PSE con confirmación automática desde el plan Profesional.' },
+  { title: 'Panel administrativo', text: 'Crea rifas, cambia premios y aprueba pagos desde el celular. El día del sorteo buscas el número ganador y ves al instante quién lo compró.' },
+  { title: 'Consulta de boletas', text: 'Cada comprador revisa sus números con su cédula o celular y recibe la confirmación por correo o WhatsApp.' },
+  { title: 'Paquetes y premios', plan: 'Desde el Profesional', text: 'Vende combos de 3, 5 o 10 números con precio especial y anuncia premios anticipados. El plan Empresarial suma premios instantáneos.' },
+  { title: 'Hecho para alto volumen', plan: 'Plan Empresarial', text: 'Miles de órdenes al día sin que la página se caiga ni se repitan números, en rifas de 5 y 6 cifras.' },
 ]
 
 export const lotteries = [

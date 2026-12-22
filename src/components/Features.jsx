@@ -17,7 +17,7 @@ export default function Features() {
             <div key={title} className="grid gap-2 border-t border-ink/15 py-6 sm:grid-cols-[200px_1fr] sm:gap-8">
               <dt className="text-[17px] font-semibold">
                 {title}
-                {plan && <span className="mt-1 block text-[12px] font-medium text-brand">{plan}</span>}
+                {plan && <span className="mt-1 block text-[12px] font-medium text-brand-dark">{plan}</span>}
               </dt>
               <dd className="text-[15px] leading-relaxed text-ink-soft">{text}</dd>
             </div>

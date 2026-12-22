@@ -19,7 +19,7 @@ export default function Gateway() {
               <span className="num text-brand">$18.460.000</span>
             </div>
           </div>
-          <figcaption className="mt-3 text-[13px] text-ink-mute">Ilustración. Lo que le llega a muchos riferos un sábado en la noche.</figcaption>
+          <figcaption className="mt-3 text-[13px] text-ink-soft">Ilustración. Lo que le llega a muchos riferos un sábado en la noche.</figcaption>
         </figure>
 
         <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">

@@ -34,7 +34,7 @@ export const waLink = (text = 'Hola, quiero cotizar una página web para mis rif
 export const seo = {
   title: 'Diseño de Páginas Web para Rifas y Sorteos Online en Colombia | ' + site.brand,
   description:
-    'Páginas web para rifas de hasta 6 cifras que no se caen con miles de compras. Números al azar o a elección, pagos por PSE con una pasarela que acepta rifas y panel administrativo. Planes desde $990.000.',
+    'Páginas web para rifas en Colombia, de 2 a 6 cifras. Números al azar o a elección, pagos por Nequi o PSE y panel. Plan Esencial, hasta 4 cifras, desde $990.000.',
   keywords:
     'página web para rifas, diseño de páginas web de rifas, páginas web para rifas y sorteos, software para rifas online, plataforma de rifas, crear página de rifas, rifas online Colombia, vender rifas por internet, rifas con Nequi, rifas con PSE, rifas al azar, rifas con números aleatorios, rifas de 4 cifras, rifas de 5 cifras, rifas de 6 cifras, pasarela de pagos para rifas, página de sorteos, desarrollador de páginas de rifas, rifas Medellín',
 }

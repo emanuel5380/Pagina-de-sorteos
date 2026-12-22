@@ -8,8 +8,8 @@ export default function CTA() {
           ¿Hacemos tu próxima rifa por internet?
         </h2>
         <div className="lg:col-span-4">
-          <p className="text-[17px] leading-relaxed text-white/85">
-            Cuéntame tu idea por WhatsApp. Te respondo en menos de 24 horas y en pocos días estás vendiendo.
+          <p className="text-[17px] leading-relaxed text-white">
+            Cuéntame tu idea por WhatsApp. Te respondo en menos de 24 horas y te digo qué plan te sirve.
           </p>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn mt-6 bg-white text-ink hover:bg-gold">Hablar por WhatsApp</a>
         </div>

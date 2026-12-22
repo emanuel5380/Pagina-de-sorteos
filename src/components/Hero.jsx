@@ -7,12 +7,12 @@ function RifaPreview() {
     <figure className="mx-auto w-full max-w-[340px]">
       <div className="rounded-[30px] bg-ink p-2.5 shadow-lift">
         <div className="overflow-hidden rounded-[22px] bg-white">
-          <p className="bg-gold px-4 py-1.5 text-center text-[11px] font-semibold text-ink">Ejemplo · No es una rifa real</p>
+          <p className="bg-gold px-4 py-1.5 text-center text-[12px] font-semibold text-ink">Ejemplo · No es una rifa real</p>
           <div className="relative bg-brand px-5 pb-5 pt-6 text-white">
             <Car size={70} strokeWidth={1.3} className="absolute right-4 top-6 text-white/85" aria-hidden="true" />
-            <p className="text-[12px] font-medium text-white/80">Premio mayor</p>
+            <p className="text-[12px] font-medium text-white">Premio mayor</p>
             <p className="display mt-1 text-[34px] leading-[0.9]">Camioneta<br />+ moto 0 km</p>
-            <p className="mt-3 text-[12px] text-white/80">Juega el 27 de diciembre con la Lotería de Medellín</p>
+            <p className="mt-3 text-[12px] text-white">Juega el 27 de diciembre con la Lotería de Medellín</p>
           </div>
           <div className="p-5">
             <div className="flex justify-between text-[12px]"><span className="text-ink-mute">68.420 de 100.000 vendidos</span><span className="num">68%</span></div>
@@ -22,12 +22,12 @@ function RifaPreview() {
               {[['1', '5.000'], ['3', '14.000'], ['5', '22.000'], ['10', '40.000']].map(([q, p]) => (
                 <div key={q} className={`rounded-md border py-2 text-center ${q === '3' ? 'border-ink bg-ink text-white' : 'border-ink/15'}`}>
                   <p className="text-[16px] font-semibold leading-none">{q}</p>
-                  <p className={`mt-1 text-[10px] ${q === '3' ? 'text-white/70' : 'text-ink-mute'}`}>${p}</p>
+                  <p className={`mt-1 text-[12px] ${q === '3' ? 'text-white/70' : 'text-ink-mute'}`}>${p}</p>
                 </div>
               ))}
             </div>
             <span className="mt-4 block rounded-full bg-brand py-3 text-center text-[14px] font-semibold text-white">Pagar $14.000</span>
-            <p className="mt-2.5 text-center text-[11px] text-ink-mute">Pago seguro por PSE. Tus números llegan al azar.</p>
+            <p className="mt-2.5 text-center text-[12px] text-ink-mute">Pago seguro por PSE. Tus números llegan al azar.</p>
           </div>
         </div>
       </div>
@@ -56,12 +56,12 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 text-[15px] text-ink-soft">
-            Desde <strong className="font-semibold text-ink">$990.000 + $99.000 al mes</strong> ·{' '}
+            Desde <strong className="font-semibold text-ink">$990.000 + $99.000 al mes</strong> para rifas de hasta 4 cifras.{' '}
             <a href="#planes" className="link">Ver planes y precios</a>
           </p>
 
           <p className="mt-10 max-w-xl border-t border-ink/15 pt-5 text-[14px] text-ink-mute">
-            Hecho en {site.city}. Tu página queda lista en {site.deliveryDays} días hábiles, con tu marca y en tu propio dominio.
+            Hecho en {site.city}. El plan Esencial queda listo en {site.deliveryDays} días hábiles, con tu marca y en tu propio dominio.
           </p>
         </div>
 
