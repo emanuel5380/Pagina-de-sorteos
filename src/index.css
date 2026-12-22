@@ -40,6 +40,34 @@
   .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink; }
 }
 
+/* Celular del inicio */
+.hero-phone { width: 260px; height: 424px; }
+@media (min-width: 360px) { .hero-phone { zoom: 1.2; } }
+@media (min-width: 1024px) { .hero-phone { zoom: 1.3; } }
+
+/* Sección del celular fijo (ProblemScroll). Base: todo en orden, sin efecto. */
+.flow-stage { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 40px; }
+.flow-steps { display: grid; gap: 28px; width: 100%; }
+.flow-phone { width: 260px; height: 330px; }
+@media (min-width: 360px) and (min-height: 629px) { .flow-phone { zoom: 1.15; } }
+
+/* Efecto: escenario fijo y un paso a la vez. No se usa en celulares acostados. */
+@media (orientation: portrait), (min-height: 521px) {
+  .js .flow-track { height: 230vh; }
+  .js .flow-stage { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); padding-top: 24px; }
+  .js .flow-steps { gap: 0; }
+  .js .flow-step { grid-area: 1 / 1; transition: opacity .3s; }
+  .js .flow-step[data-on='false'] { opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .flow-stage, .js .flow-stage { flex-direction: row; justify-content: space-between; gap: 64px; padding-top: 0; }
+  .flow-steps { max-width: 600px; align-items: center; }
+  .flow-phone { flex-shrink: 0; margin-right: 32px; }
+}
+@media (min-width: 1024px) and (min-height: 521px) { .js .flow-track { height: 280vh; } }
+@media (min-width: 1024px) and (min-height: 660px) { .flow-phone { zoom: 1.5; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

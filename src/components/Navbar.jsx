@@ -3,7 +3,6 @@ import { Menu, X } from 'lucide-react'
 import { site, waLink } from '../config'
 
 const links = [
-  { href: '#funciones', label: 'Funciones' },
   { href: '#demo', label: 'Demo' },
   { href: '#planes', label: 'Planes' },
   { href: '#proceso', label: 'Proceso' },

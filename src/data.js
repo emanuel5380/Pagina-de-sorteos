@@ -1,15 +1,6 @@
 // Contenido de la página. Archivo JS puro (sin JSX) porque también lo usa
 // vite.config.js para generar el Schema FAQPage en el HTML.
 
-export const features = [
-  { title: 'Al azar o a elección', text: 'El sistema asigna los números sin repetir, o el comprador escoge los suyos en la tabla. Lo decides en cada rifa.' },
-  { title: 'Pagos en línea', text: 'Transferencias a Nequi y Daviplata con comprobante que apruebas en tu panel, o PSE con confirmación automática desde el plan Profesional.' },
-  { title: 'Panel administrativo', text: 'Crea rifas, cambia premios y aprueba pagos desde el celular. El día del sorteo buscas el número ganador y ves al instante quién lo compró.' },
-  { title: 'Consulta de boletas', text: 'Cada comprador revisa sus números con su cédula o celular y recibe la confirmación por correo o WhatsApp.' },
-  { title: 'Paquetes y premios', plan: 'Desde el Profesional', text: 'Vende combos de 3, 5 o 10 números con precio especial y anuncia premios anticipados. El plan Empresarial suma premios instantáneos.' },
-  { title: 'Hecho para alto volumen', plan: 'Plan Empresarial', text: 'Miles de órdenes al día sin que la página se caiga ni se repitan números, en rifas de 5 y 6 cifras.' },
-]
-
 export const lotteries = [
   'Lotería de Medellín', 'Lotería de Bogotá', 'Lotería de Boyacá', 'Lotería de Cundinamarca',
   'Lotería del Valle', 'Lotería de Manizales', 'Lotería de Santander', 'Lotería del Tolima',

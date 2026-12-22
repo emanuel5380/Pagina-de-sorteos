@@ -11,7 +11,7 @@ export default function Footer() {
           <p className="mt-4">Diseño y desarrollo de páginas web para rifas y sorteos online en {site.city} y toda {site.countryName}.</p>
         </div>
         <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2">
-          <a href="#funciones" className="hover:text-white">Funciones</a>
+          <a href="#demo" className="hover:text-white">Demo</a>
           <a href="#planes" className="hover:text-white">Planes</a>
           <a href="#preguntas" className="hover:text-white">Preguntas</a>
           {socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer" className="hover:text-white">{n}</a>)}

@@ -1,37 +1,12 @@
-import { Car } from 'lucide-react'
 import { site, waLink } from '../config'
+import RifaPhone from './RifaPhone'
 
-// Así se ve una rifa en el celular del comprador (ejemplo)
+// Rifa de ejemplo que se puede tocar: compra simulada completa
 function RifaPreview() {
   return (
-    <figure className="mx-auto w-full max-w-[340px]">
-      <div className="rounded-[30px] bg-ink p-2.5 shadow-lift">
-        <div className="overflow-hidden rounded-[22px] bg-white">
-          <p className="bg-gold px-4 py-1.5 text-center text-[12px] font-semibold text-ink">Ejemplo · No es una rifa real</p>
-          <div className="relative bg-brand px-5 pb-5 pt-6 text-white">
-            <Car size={70} strokeWidth={1.3} className="absolute right-4 top-6 text-white/85" aria-hidden="true" />
-            <p className="text-[12px] font-medium text-white">Premio mayor</p>
-            <p className="display mt-1 text-[34px] leading-[0.9]">Camioneta<br />+ moto 0 km</p>
-            <p className="mt-3 text-[12px] text-white">Juega el 27 de diciembre con la Lotería de Medellín</p>
-          </div>
-          <div className="p-5">
-            <div className="flex justify-between text-[12px]"><span className="text-ink-mute">68.420 de 100.000 vendidos</span><span className="num">68%</span></div>
-            <div className="mt-1.5 h-1.5 rounded-full bg-canvas-2"><div className="h-full w-[68%] rounded-full bg-ink" /></div>
-            <p className="mt-5 text-[13px] font-medium">¿Cuántos números quieres?</p>
-            <div className="mt-2 grid grid-cols-4 gap-1.5">
-              {[['1', '5.000'], ['3', '14.000'], ['5', '22.000'], ['10', '40.000']].map(([q, p]) => (
-                <div key={q} className={`rounded-md border py-2 text-center ${q === '3' ? 'border-ink bg-ink text-white' : 'border-ink/15'}`}>
-                  <p className="text-[16px] font-semibold leading-none">{q}</p>
-                  <p className={`mt-1 text-[12px] ${q === '3' ? 'text-white/70' : 'text-ink-mute'}`}>${p}</p>
-                </div>
-              ))}
-            </div>
-            <span className="mt-4 block rounded-full bg-brand py-3 text-center text-[14px] font-semibold text-white">Pagar $14.000</span>
-            <p className="mt-2.5 text-center text-[12px] text-ink-mute">Pago seguro por PSE. Tus números llegan al azar.</p>
-          </div>
-        </div>
-      </div>
-      <figcaption className="mt-4 text-center text-[13px] text-ink-mute">Así ven tus compradores una rifa en el celular</figcaption>
+    <figure>
+      <RifaPhone className="hero-phone mx-auto" />
+      <figcaption className="mt-4 text-center text-[14px] text-ink-soft">Toca el celular y haz una compra de ejemplo</figcaption>
     </figure>
   )
 }
