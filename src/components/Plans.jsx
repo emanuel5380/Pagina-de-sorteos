@@ -1,7 +1,48 @@
-import { Check } from 'lucide-react'
-import { plans, compare } from '../data'
+import { plans } from '../data'
 import { waLink } from '../config'
 import SectionHead from './SectionHead'
+
+// Cada plan es una boleta: a la izquierda el talonario con los números que alcanza, a la derecha el detalle.
+const LOOK = {
+  Esencial: { stub: 'bg-gold text-ink', body: 'bg-white', soft: 'text-ink-soft', button: 'btn-dark' },
+  Profesional: { stub: 'bg-brand text-white', body: 'bg-ink text-white', soft: 'text-white/75', button: 'btn-brand' },
+  Empresarial: { stub: 'bg-ink text-white', body: 'bg-white', soft: 'text-ink-soft', button: 'btn-dark' },
+}
+
+function Ticket({ plan }) {
+  const look = LOOK[plan.name]
+  return (
+    <article className={`ticket grid overflow-hidden rounded-[22px] lg:grid-cols-[250px_1fr] ${look.body}`}>
+      <div className={`ticket-stub flex items-end justify-between gap-4 px-6 py-5 lg:flex-col lg:items-start lg:px-8 lg:py-9 ${look.stub}`}>
+        <p className="display text-[34px] leading-[0.88] tabular-nums lg:text-[64px]" aria-hidden="true">{plan.range[0]}<br />{plan.range[1]}</p>
+        <p className="text-right text-[14px] font-semibold leading-snug lg:text-left lg:text-[15px]">{plan.size}</p>
+      </div>
+
+      <div className="grid gap-8 px-6 py-8 lg:grid-cols-[270px_1fr] lg:gap-12 lg:px-10 lg:py-9">
+        <div className="flex flex-col items-start">
+          <h3 className="display text-[30px] leading-none">{plan.name}</h3>
+          {plan.featured && <p className="mt-1.5 text-[14px] font-semibold text-gold">El que recomiendo</p>}
+          <p className="mt-4 leading-none">
+            {plan.from && <span className={`mb-1.5 block text-[14px] ${look.soft}`}>Desde</span>}
+            <span className="display text-[50px] leading-none tabular-nums">{plan.price}</span>
+            <span className={`ml-2 text-[15px] ${look.soft}`}>al mes</span>
+          </p>
+          <p className={`mt-2.5 text-[15px] ${look.soft}`}>{plan.extra}</p>
+          <a href={waLink(`Hola, me interesa el plan ${plan.name} para mi página de rifas.`)} target="_blank" rel="noopener noreferrer"
+            className={`mt-7 w-full lg:mt-auto lg:w-auto ${look.button}`}>
+            {plan.cta}
+          </a>
+        </div>
+        <div>
+          <p className="text-[17px] font-semibold leading-snug">{plan.desc}</p>
+          <ul className={`mt-5 grid gap-x-10 gap-y-3 text-[15px] leading-snug sm:grid-cols-2 ${look.soft}`}>
+            {plan.items.map((it) => <li key={it}>{it}</li>)}
+          </ul>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export default function Plans() {
   return (
@@ -10,61 +51,10 @@ export default function Plans() {
         <SectionHead id="planes-titulo" title="Planes para tu página de rifas.">
           Una instalación única y una mensualidad fija, sin comisión por venta.
         </SectionHead>
-
-        <div className="mt-14 grid border-t-2 border-ink lg:grid-cols-3">
-          {plans.map((p, i) => {
-            const dark = p.featured
-            return (
-              <article key={p.name}
-                className={`flex flex-col px-0 py-8 sm:px-8 ${dark ? 'bg-ink px-6 text-white' : ''} ${i > 0 && !dark ? 'border-t border-ink/15 lg:border-l lg:border-t-0' : ''}`}>
-                <p className={`text-[13px] font-semibold ${dark ? 'text-gold' : 'text-ink-mute'}`}>{p.tag}</p>
-                <h3 className="display mt-2 text-[34px] leading-none">{p.name}</h3>
-
-                <div className={`mt-5 border-b pb-5 ${dark ? 'border-white/15' : 'border-ink/15'}`}>
-                  <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="display text-[30px] leading-none tabular-nums">{p.price}</span>
-                    <span className={`text-[14px] ${dark ? 'text-white/60' : 'text-ink-mute'}`}>{p.unit}</span>
-                  </p>
-                  <p className={`mt-2 text-[15px] font-semibold ${dark ? 'text-white/90' : 'text-ink'}`}>{p.extra}</p>
-                </div>
-
-                <p className={`mt-5 text-[15px] leading-relaxed ${dark ? 'text-white/70' : 'text-ink-soft'}`}>{p.desc}</p>
-                <ul className="mt-6 flex-1 space-y-2.5">
-                  {p.items.map((it) => (
-                    <li key={it} className={`flex gap-2.5 text-[15px] ${dark ? 'text-white/90' : 'text-ink-soft'}`}>
-                      <Check size={16} strokeWidth={2.5} className={`mt-1 flex-shrink-0 ${dark ? 'text-gold' : 'text-brand'}`} /> {it}
-                    </li>
-                  ))}
-                </ul>
-                <a href={waLink(`Hola, me interesa el plan ${p.name} para mi página de rifas.`)} target="_blank" rel="noopener noreferrer"
-                  className={`mt-8 w-full ${dark ? 'btn-brand' : 'btn-ghost'}`}>
-                  {p.cta}
-                </a>
-              </article>
-            )
-          })}
+        <div className="mt-12 space-y-4 lg:mt-14 lg:space-y-5">
+          {plans.map((p) => <Ticket key={p.name} plan={p} />)}
         </div>
-        <div className="mt-14 hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
-            <caption className="mb-4 text-left text-[18px] font-semibold">Compara los planes</caption>
-            <thead>
-              <tr className="border-b-2 border-ink">
-                <th scope="col" className="py-3 pr-4 font-medium text-ink-mute"><span className="sr-only">Característica</span></th>
-                {plans.map((p) => <th key={p.name} scope="col" className="py-3 pr-4 font-semibold">{p.name}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {compare.map(([label, ...vals]) => (
-                <tr key={label} className="border-b border-ink/15">
-                  <th scope="row" className="py-3 pr-4 font-medium text-ink-mute">{label}</th>
-                  {vals.map((v, i) => <td key={i} className={`py-3 pr-4 ${v === '—' ? 'text-ink/30' : 'text-ink'}`}>{v}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <p className="mt-8 text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. La pasarela queda a tu nombre y cobra aparte su tarifa por cada pago.</p>
+        <p className="mt-7 max-w-2xl text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. La pasarela queda a tu nombre y cobra aparte su tarifa por cada pago.</p>
       </div>
     </section>
   )

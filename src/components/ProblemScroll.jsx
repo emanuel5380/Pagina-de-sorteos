@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Check, Search } from 'lucide-react'
+import useStage from '../useStage'
 
 // El problema contado al bajar: el chat se llena, la pasarela se congela y, al final, todo en orden.
 // El celular se queda fijo; el comportamiento está en index.css (.flow-*).
@@ -76,28 +77,13 @@ function InOrder({ on }) {
 }
 
 export default function ProblemScroll() {
-  const track = useRef(null)
-  const stage = useRef(null)
   const [step, setStep] = useState(0)
   const [shown, setShown] = useState(CHAT.length) // mensajes visibles del chat
 
-  useEffect(() => {
-    const update = () => {
-      const { top, height } = track.current.getBoundingClientRect()
-      const room = height - stage.current.offsetHeight
-      if (room <= 1) return // versión simple, sin efecto
-      const pos = Math.max(0, ((64 - top) / room) * STEPS.length)
-      setStep(Math.min(STEPS.length - 1, Math.floor(pos)))
-      setShown(Math.min(CHAT.length, 1 + Math.floor(pos * (CHAT.length + 1))))
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
+  const [track, stage] = useStage(STEPS.length, (pos) => {
+    setStep(Math.min(STEPS.length - 1, Math.floor(pos)))
+    setShown(Math.min(CHAT.length, 1 + Math.floor(pos * (CHAT.length + 1))))
+  })
 
   const screens = [<Chat shown={shown} />, <Frozen />, <InOrder on={step === 2} />]
 

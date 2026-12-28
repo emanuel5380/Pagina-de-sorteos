@@ -8,42 +8,38 @@ export const lotteries = [
   'Lotería de Risaralda', 'Lotería del Cauca', 'Extra de Colombia',
 ]
 
-// price + unit: precio grande (mensualidad); extra: línea de abajo. setupValue / monthlyValue: números para el Schema.
+// range y size: los números que alcanza cada plan. setupValue / monthlyValue: números para el Schema.
 export const plans = [
   {
     name: 'Esencial',
-    tag: 'Para empezar',
+    range: ['000', '999'],
+    size: 'Rifas de 2 y 3 cifras',
     price: '$199.000',
-    unit: 'al mes',
-    extra: '+ $990.000 de instalación única',
+    extra: 'Más $990.000 de instalación única',
     setupValue: 990000,
     monthlyValue: 199000,
     desc: 'Para dejar el cuaderno y el chat de WhatsApp, y empezar a vender desde tu propia página.',
     items: [
-      'Rifas de 2 y 3 cifras, hasta 1.000 números',
       'Página web personalizada con tu marca',
       'Panel para crear y manejar tus rifas tú mismo',
-      'Compradores y pedidos en un solo lugar, con descarga a Excel',
       'Pagos por transferencia, con el comprobante en cada pedido',
       'Las reservas sin pagar se liberan solas',
+      'Compradores y pedidos en un solo lugar, con descarga a Excel',
       'Hosting, base de datos, certificado SSL y copias de seguridad',
       'Actualizaciones y soporte técnico',
     ],
-    featured: false,
     cta: 'Quiero empezar',
   },
   {
     name: 'Profesional',
-    tag: 'Recomendado',
+    range: ['0000', '9999'],
+    size: 'Rifas de hasta 4 cifras',
     price: '$399.000',
-    unit: 'al mes',
-    extra: '+ $3.500.000 de instalación única',
+    extra: 'Más $3.500.000 de instalación única',
     setupValue: 3500000,
     monthlyValue: 399000,
-    desc: 'Para organizadores que ya venden bien y no quieren revisar pagos uno por uno.',
+    desc: 'Todo lo del Esencial, y dejas de revisar pagos uno por uno.',
     items: [
-      'Todo lo del Esencial',
-      'Rifas de 4 cifras, hasta 10.000 números',
       'Pasarela de pagos aliada que acepta rifas',
       'Pagos confirmados y números asignados al instante',
       'Números bendecidos y premios anticipados',
@@ -53,19 +49,18 @@ export const plans = [
       'Soporte técnico prioritario',
     ],
     featured: true,
-    cta: 'Quiero automatizar mis rifas',
+    cta: 'Quiero automatizar',
   },
   {
     name: 'Empresarial',
-    tag: 'Para operaciones grandes',
-    price: 'Desde $4.000.000',
-    unit: 'al mes',
-    extra: '+ implementación, según cotización',
+    range: ['000000', '999999'],
+    size: 'Rifas de 5 y 6 cifras, hasta un millón de números',
+    from: true,
+    price: '$4.000.000',
+    extra: 'Más implementación, según cotización',
     monthlyValue: 4000000,
-    desc: 'Para grandes organizadores que no se pueden caer en plena venta.',
+    desc: 'Todo lo del Profesional, para una operación que no se puede caer en plena venta.',
     items: [
-      'Todo lo del Profesional',
-      'Rifas de 5 y 6 cifras, hasta 1.000.000 de números',
       'Infraestructura del tamaño de tu operación, que crece contigo',
       'Rendimiento afinado para campañas de alto tráfico',
       'Monitoreo permanente e incidentes críticos 24/7',
@@ -73,20 +68,8 @@ export const plans = [
       'Integraciones avanzadas',
       'Atención personalizada y directa',
     ],
-    featured: false,
     cta: 'Hablar con un especialista',
   },
-]
-
-// Tabla comparativa debajo de los planes: [fila, Esencial, Profesional, Empresarial]
-export const compare = [
-  ['Comisión por ventas', '0%', '0%', '0%'],
-  ['Números por rifa', 'Hasta 1.000', 'Hasta 10.000', 'Hasta 1.000.000'],
-  ['Cómo te pagan', 'Transferencia con comprobante', 'Pasarela, confirmación automática', 'Pasarela, confirmación automática'],
-  ['Números bendecidos y paquetes', '—', 'Sí', 'Sí'],
-  ['Estadísticas avanzadas y Meta Pixel', '—', 'Sí', 'Sí'],
-  ['Servidor', 'Hosting incluido', 'Hosting incluido', 'A la medida y monitoreado'],
-  ['Soporte', 'Estándar', 'Prioritario', 'Incidentes críticos 24/7'],
 ]
 
 export const steps = [

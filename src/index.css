@@ -68,6 +68,37 @@
 @media (min-width: 1024px) and (min-height: 521px) { .js .flow-track { height: 280vh; } }
 @media (min-width: 1024px) and (min-height: 660px) { .flow-phone { zoom: 1.5; } }
 
+/* Recorrido del panel. Base: textos en lista y una pantalla. */
+.panel-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+.panel-steps { display: grid; gap: 24px; width: 100%; }
+.panel-frame { width: min(100%, 320px); aspect-ratio: 340 / 520; }
+@media (min-width: 768px) { .panel-frame { width: 100%; aspect-ratio: 1040 / 600; } }
+
+/* Efecto: igual que ProblemScroll, un paso a la vez */
+@media (orientation: portrait), (min-height: 521px) {
+  .js .panel-track { height: 340vh; }
+  .js .panel-stage { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); justify-content: center; padding-top: 16px; padding-bottom: 16px; }
+  .js .panel-steps { gap: 0; align-items: end; }
+  .js .panel-step { grid-area: 1 / 1; transition: opacity .3s; }
+  .js .panel-step[data-on='false'] { opacity: 0; }
+  .js .panel-frame { width: min(100%, 340px, calc((100svh - 250px) * 340 / 520)); }
+}
+@media (min-width: 768px) and (min-height: 521px) {
+  .js .panel-frame { width: min(100%, calc((100svh - 196px) * 1040 / 600)); }
+}
+@media (min-width: 1024px) and (min-height: 660px) {
+  .js .panel-steps { width: min(100%, calc((100svh - 196px) * 1040 / 600)); }
+}
+
+/* Planes como boletas: las muescas donde se arranca el talonario */
+.ticket-stub { position: relative; }
+.ticket-stub::before, .ticket-stub::after { content: ''; position: absolute; bottom: -11px; width: 22px; height: 22px; border-radius: 50%; background: #F4EFE6; }
+.ticket-stub::before { left: -11px; }
+.ticket-stub::after { right: -11px; }
+@media (min-width: 1024px) {
+  .ticket-stub::before { left: auto; right: -11px; top: -11px; bottom: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
