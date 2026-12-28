@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Car, Check, ChevronLeft } from 'lucide-react'
+import Phone, { fmt, phoneBtn, pop } from './Phone'
 
 // Compra simulada dentro de un celular: elegir, pagar, recibir números y ver la venta en el panel.
 // No cobra ni guarda nada.
@@ -8,16 +9,12 @@ const BANKS = ['Bancolombia', 'Davivienda', 'Banco de Bogotá']
 const SAMPLE = ['48213', '07945', '91360', '25718', '63094', '10482', '77531', '39206', '84657', '52170']
 const TODAY = 1240000 // ventas de ejemplo antes de esta compra
 
-const fmt = (n) => '$' + n.toLocaleString('es-CO')
 const plural = (n) => `${n} número${n > 1 ? 's' : ''}`
 const drawNumbers = (qty) => {
   const set = new Set()
   while (set.size < qty) set.add(String(Math.floor(Math.random() * 100000)).padStart(5, '0'))
   return [...set]
 }
-
-const btn = 'block w-full rounded-full py-2.5 text-center text-[13px] font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.97]'
-const pop = 'transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none'
 
 function Choose({ pack, choose, next }) {
   return (
@@ -43,7 +40,7 @@ function Choose({ pack, choose, next }) {
             )
           })}
         </div>
-        <button type="button" onClick={next} className={`${btn} mt-3 bg-brand text-white hover:bg-brand-dark`}>Pagar {fmt(pack.price)}</button>
+        <button type="button" onClick={next} className={`${phoneBtn} mt-3 bg-brand text-white hover:bg-brand-dark`}>Pagar {fmt(pack.price)}</button>
       </div>
     </>
   )
@@ -71,7 +68,7 @@ function Pay({ pack, bank, setBank, status, pay, back }) {
         ))}
       </div>
       <button type="button" onClick={pay} disabled={status === 'busy'} aria-live="polite"
-        className={`${btn} mt-auto text-white ${status === 'idle' ? 'bg-brand hover:bg-brand-dark' : 'bg-ink'}`}>
+        className={`${phoneBtn} mt-auto text-white ${status === 'idle' ? 'bg-brand hover:bg-brand-dark' : 'bg-ink'}`}>
         <span className="flex items-center justify-center gap-1.5">
           {status === 'paid' && <Check size={15} strokeWidth={3} className="text-gold" aria-hidden="true" />}{label}
         </span>
@@ -95,7 +92,7 @@ function Ticket({ on, numbers, next }) {
         ))}
       </ul>
       <p className="mt-3 text-[12px] text-ink-soft">Al comprador le llegan al correo.</p>
-      <button type="button" onClick={next} className={`${btn} mt-auto bg-ink text-white hover:bg-ink-soft`}>Ver la venta en el panel</button>
+      <button type="button" onClick={next} className={`${phoneBtn} mt-auto bg-ink text-white hover:bg-ink-soft`}>Ver la venta en el panel</button>
     </div>
   )
 }
@@ -116,7 +113,7 @@ function Panel({ on, pack, bought, restart }) {
           <li key={n} className="flex justify-between border-b border-white/15 px-3 py-2"><span>{n}</span><span className="tabular-nums">{fmt(v)}</span></li>
         ))}
       </ul>
-      <button type="button" onClick={restart} className={`${btn} mt-auto bg-white text-ink hover:bg-canvas-2`}>Comprar otra vez</button>
+      <button type="button" onClick={restart} className={`${phoneBtn} mt-auto bg-white text-ink hover:bg-canvas-2`}>Comprar otra vez</button>
     </div>
   )
 }
@@ -127,50 +124,32 @@ export default function RifaPhone({ className = '' }) {
   const [bank, setBank] = useState(BANKS[0])
   const [status, setStatus] = useState('idle') // idle | busy | paid
   const [numbers, setNumbers] = useState(SAMPLE.slice(0, 3))
-  const screens = useRef([])
   const current = useRef(step)
-  const moved = useRef(false)
   const timers = useRef([])
 
-  const go = (i) => { moved.current = true; setStep(i) }
   const choose = (p) => {
     timers.current.forEach(clearTimeout)
     setPack(p); setStatus('idle'); setNumbers(SAMPLE.slice(0, p.qty))
   }
   const pay = () => {
-    if (status === 'paid') return go(2)
+    if (status === 'paid') return setStep(2)
     setStatus('busy')
     timers.current = [
       setTimeout(() => { setNumbers(drawNumbers(pack.qty)); setStatus('paid') }, 1200),
       // Solo avanza si la persona sigue en la pantalla de pago
-      setTimeout(() => { if (current.current === 1) go(2) }, 1900),
+      setTimeout(() => { if (current.current === 1) setStep(2) }, 1900),
     ]
   }
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
-  // Al cambiar de pantalla, el foco del teclado pasa a la pantalla nueva
-  useEffect(() => {
-    current.current = step
-    if (moved.current) screens.current[step]?.focus({ preventScroll: true })
-  }, [step])
+  useEffect(() => { current.current = step }, [step])
 
   const views = [
-    <Choose pack={pack} choose={choose} next={() => go(1)} />,
-    <Pay pack={pack} bank={bank} setBank={setBank} status={status} pay={pay} back={() => go(0)} />,
-    <Ticket on={step >= 2} numbers={numbers} next={() => go(3)} />,
-    <Panel on={step >= 3} pack={pack} bought={status === 'paid'} restart={() => { choose(PACKS[1]); go(0) }} />,
+    <Choose pack={pack} choose={choose} next={() => setStep(1)} />,
+    <Pay pack={pack} bank={bank} setBank={setBank} status={status} pay={pay} back={() => setStep(0)} />,
+    <Ticket on={step >= 2} numbers={numbers} next={() => setStep(3)} />,
+    <Panel on={step >= 3} pack={pack} bought={status === 'paid'} restart={() => { choose(PACKS[1]); setStep(0) }} />,
   ]
 
-  return (
-    <div role="group" aria-label="Compra de ejemplo en el celular" className={`rounded-[30px] bg-ink p-2 shadow-lift ${className}`}>
-      <div className="relative h-full overflow-hidden rounded-[23px] bg-ink">
-        {views.map((view, i) => (
-          <div key={i} ref={(el) => { screens.current[i] = el }} tabIndex={-1} inert={i === step ? undefined : ''}
-            className={`absolute inset-0 bg-white text-ink !ring-0 transition-transform duration-500 ease-out motion-reduce:transition-none ${i <= step ? '' : 'translate-x-full'}`}>
-            {view}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+  return <Phone step={step} views={views} label="Compra de ejemplo en el celular" className={className} />
 }

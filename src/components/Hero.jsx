@@ -22,7 +22,7 @@ export default function Hero() {
 
           <p className="lead mt-7 max-w-xl">
             Páginas web para rifas online en {site.countryName}, de 100 números hasta un millón. Creas cada rifa en minutos desde tu
-            propio panel, vendes con tu marca y no pagas comisión por tus ventas.
+            propio panel, vendes con tu marca y recibes la plata directo en tus cuentas.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">

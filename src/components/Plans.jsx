@@ -7,8 +7,8 @@ export default function Plans() {
   return (
     <section id="planes" className="py-20 lg:py-28" aria-labelledby="planes-titulo">
       <div className="wrap">
-        <SectionHead id="planes-titulo" title="Yo no cobro comisión por tus ventas.">
-          Pagas una instalación única y una mensualidad fija, vendas lo que vendas. Desde tu primera rifa hasta una de un millón de números, con tu marca y tus propios clientes.
+        <SectionHead id="planes-titulo" title="Planes para tu página de rifas.">
+          Una instalación única y una mensualidad fija, sin comisión por venta.
         </SectionHead>
 
         <div className="mt-14 grid border-t-2 border-ink lg:grid-cols-3">
@@ -64,7 +64,7 @@ export default function Plans() {
           </table>
         </div>
 
-        <p className="mt-8 text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. Si usas pasarela, queda a tu nombre y ella cobra su propia tarifa por cada pago.</p>
+        <p className="mt-8 text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. La pasarela queda a tu nombre y cobra aparte su tarifa por cada pago.</p>
       </div>
     </section>
   )
