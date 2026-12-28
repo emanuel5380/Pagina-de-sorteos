@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ProblemScroll from './components/ProblemScroll'
 import Demo from './components/Demo'
+import Panel from './components/Panel'
 import Plans from './components/Plans'
 import Process from './components/Process'
 import About from './components/About'
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <ProblemScroll />
         <Demo />
+        <Panel />
         <Plans />
         <Process />
         <About />

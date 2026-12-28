@@ -7,8 +7,8 @@ export default function Plans() {
   return (
     <section id="planes" className="py-20 lg:py-28" aria-labelledby="planes-titulo">
       <div className="wrap">
-        <SectionHead id="planes-titulo" title="Planes para tu página de rifas.">
-          Precios claros. Pagas una implementación única y una mensualidad que incluye hosting, seguridad, soporte y actualizaciones.
+        <SectionHead id="planes-titulo" title="Yo no cobro comisión por tus ventas.">
+          Pagas una instalación única y una mensualidad fija, vendas lo que vendas. Desde tu primera rifa hasta una de un millón de números, con tu marca y tus propios clientes.
         </SectionHead>
 
         <div className="mt-14 grid border-t-2 border-ink lg:grid-cols-3">
@@ -25,7 +25,7 @@ export default function Plans() {
                     <span className="display text-[30px] leading-none tabular-nums">{p.price}</span>
                     <span className={`text-[14px] ${dark ? 'text-white/60' : 'text-ink-mute'}`}>{p.unit}</span>
                   </p>
-                  <p className={`mt-2 ${p.extra.startsWith('+') ? `text-[15px] font-semibold ${dark ? 'text-white/90' : 'text-ink'}` : `text-[13px] leading-snug ${dark ? 'text-white/60' : 'text-ink-mute'}`}`}>{p.extra}</p>
+                  <p className={`mt-2 text-[15px] font-semibold ${dark ? 'text-white/90' : 'text-ink'}`}>{p.extra}</p>
                 </div>
 
                 <p className={`mt-5 text-[15px] leading-relaxed ${dark ? 'text-white/70' : 'text-ink-soft'}`}>{p.desc}</p>
@@ -36,7 +36,6 @@ export default function Plans() {
                     </li>
                   ))}
                 </ul>
-                {p.footnote && <p className={`mt-6 text-[13px] ${dark ? 'text-white/60' : 'text-ink-mute'}`}>{p.footnote}</p>}
                 <a href={waLink(`Hola, me interesa el plan ${p.name} para mi página de rifas.`)} target="_blank" rel="noopener noreferrer"
                   className={`mt-8 w-full ${dark ? 'btn-brand' : 'btn-ghost'}`}>
                   {p.cta}
@@ -65,7 +64,7 @@ export default function Plans() {
           </table>
         </div>
 
-        <p className="mt-8 text-[14px] text-ink-mute">La cuenta de la pasarela queda a tu nombre. Tú recibes la plata directo; yo nunca la toco.</p>
+        <p className="mt-8 text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. Si usas pasarela, queda a tu nombre y ella cobra su propia tarifa por cada pago.</p>
       </div>
     </section>
   )

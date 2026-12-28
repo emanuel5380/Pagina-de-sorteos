@@ -21,8 +21,8 @@ export default function Hero() {
           </h1>
 
           <p className="lead mt-7 max-w-xl">
-            Páginas web para rifas online en {site.countryName}, de hasta 6 cifras, que no se caen con miles de compras, y una
-            pasarela que conoce el negocio de las rifas. Tus compradores pagan desde el celular y tú controlas cada venta desde tu panel.
+            Páginas web para rifas online en {site.countryName}, de 100 números hasta un millón. Creas cada rifa en minutos desde tu
+            propio panel, vendes con tu marca y no pagas comisión por tus ventas.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -31,7 +31,7 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 text-[15px] text-ink-soft">
-            Desde <strong className="font-semibold text-ink">$990.000 + $99.000 al mes</strong> para rifas de hasta 4 cifras.{' '}
+            Desde <strong className="font-semibold text-ink">$199.000 al mes</strong> más $990.000 de instalación.{' '}
             <a href="#planes" className="link">Ver planes y precios</a>
           </p>
 
