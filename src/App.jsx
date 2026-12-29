@@ -5,7 +5,6 @@ import Demo from './components/Demo'
 import Panel from './components/Panel'
 import Plans from './components/Plans'
 import Process from './components/Process'
-import About from './components/About'
 import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
@@ -22,7 +21,6 @@ export default function App() {
         <Panel />
         <Plans />
         <Process />
-        <About />
         <FAQ />
         <CTA />
       </main>

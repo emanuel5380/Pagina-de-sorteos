@@ -8,11 +8,11 @@ export default function FAQ() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section id="preguntas" className="border-t border-ink/10 py-20 lg:py-28" aria-labelledby="faq-titulo">
+    <section id="preguntas" className="py-20 lg:py-28" aria-labelledby="faq-titulo">
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SectionHead id="faq-titulo" title="Preguntas sobre páginas web de rifas." />
-          <p className="mt-6 text-[15px] text-ink-mute">¿Otra duda? <a href={waLink('Hola, tengo una pregunta sobre las páginas de rifas.')} target="_blank" rel="noopener noreferrer" className="link text-ink">Escríbeme por WhatsApp</a></p>        </div>
+          <p className="mt-6 text-[15px] text-ink-mute">¿Otra duda? <a href={waLink('Hola, tengo una pregunta sobre las páginas de rifas.')} target="_blank" rel="noopener noreferrer" className="link text-ink">Escríbenos por WhatsApp</a></p>        </div>
 
         <div className="border-b border-ink/15 lg:col-span-7 lg:col-start-6">
           {faqs.map(({ q, a }, i) => {

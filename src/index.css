@@ -98,6 +98,7 @@
 @media (min-width: 1024px) {
   .ticket-stub::before { left: auto; right: -11px; top: -11px; bottom: auto; }
 }
+.ticket-side::before { left: auto; right: -11px; top: -11px; bottom: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

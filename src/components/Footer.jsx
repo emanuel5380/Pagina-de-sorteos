@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="wrap flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Logo light />
-          <p className="mt-4">Diseño y desarrollo de páginas web para rifas y sorteos online en {site.city} y toda {site.countryName}.</p>
+          <p className="mt-4">Diseño y desarrollo de páginas web para rifas y sorteos online en toda {site.countryName}.</p>
         </div>
         <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2">
           <a href="#demo" className="hover:text-white">Demo</a>

@@ -25,7 +25,7 @@ export const plans = [
       'Pagos por transferencia, con el comprobante en cada pedido',
       'Las reservas sin pagar se liberan solas',
       'Compradores y pedidos en un solo lugar, con descarga a Excel',
-      'Hosting, base de datos, certificado SSL y copias de seguridad',
+      'Dominio, hosting, base de datos, certificado SSL y copias de seguridad',
       'Actualizaciones y soporte técnico',
     ],
     cta: 'Quiero empezar',
@@ -58,6 +58,7 @@ export const plans = [
     from: true,
     price: '$4.000.000',
     extra: 'Más implementación, según cotización',
+    apart: 'La infraestructura, el dominio y el hosting se pagan aparte.',
     monthlyValue: 4000000,
     desc: 'Todo lo del Profesional, para una operación que no se puede caer en plena venta.',
     items: [
@@ -72,25 +73,18 @@ export const plans = [
   },
 ]
 
-export const steps = [
-  { title: 'Hablamos por WhatsApp', text: 'Me cuentas qué rifas haces, cómo cobras hoy y qué te gustaría automatizar. Te recomiendo el plan que de verdad necesitas.' },
-  { title: 'Diseño con tu marca', text: 'Armo tu página con tus colores, logo y premios. Revisas una versión de prueba antes de publicar.' },
-  { title: 'Conecto tus pagos', text: 'Dejo listas tus cuentas para transferencias o, desde el Profesional, conecto una pasarela que acepta rifas.' },
-  { title: 'Lanzamos y te capacito', text: 'Publico la página en tu dominio, te enseño a crear tus rifas desde el panel y quedo disponible para soporte.' },
-]
-
 export const faqs = [
   {
     q: '¿Cuánto cuesta una página web para rifas?',
-    a: 'El plan Esencial cuesta $199.000 al mes más $990.000 de instalación, que se paga una sola vez. El Profesional cuesta $399.000 al mes más $3.500.000 de instalación. El Empresarial va desde $4.000.000 al mes y su implementación se cotiza según tu operación.',
+    a: 'El plan Esencial cuesta $199.000 al mes más $990.000 de instalación, que se paga una sola vez. El Profesional cuesta $399.000 al mes más $3.500.000 de instalación. El Empresarial va desde $4.000.000 al mes y su implementación se cotiza según tu operación; la infraestructura, el dominio y el hosting se pagan aparte.',
   },
   {
-    q: '¿Cobras comisión por cada venta?',
-    a: 'No. En todos los planes pagas la instalación y la mensualidad, vendas lo que vendas. Si usas una pasarela, ella sí cobra su propia tarifa por cada pago, y esa tarifa no pasa por mí.',
+    q: '¿Cobran comisión por cada venta?',
+    a: 'No. En todos los planes pagas la instalación y la mensualidad, vendas lo que vendas. Si usas una pasarela, ella sí cobra su propia tarifa por cada pago, y esa tarifa no pasa por nosotros.',
   },
   {
     q: '¿En cuánto tiempo está lista mi página de rifas?',
-    a: 'El plan Esencial queda listo en pocos días hábiles. El Profesional depende también de que la pasarela apruebe tu cuenta, y siempre incluye pruebas de compra reales antes del lanzamiento. El Empresarial toma un poco más porque monto la infraestructura según tu volumen.',
+    a: 'El plan Esencial queda listo en pocos días hábiles. El Profesional depende también de que la pasarela apruebe tu cuenta, y siempre incluye pruebas de compra reales antes del lanzamiento. El Empresarial toma un poco más porque montamos la infraestructura según tu volumen.',
   },
   {
     q: '¿Los números se asignan al azar o el cliente los escoge?',
@@ -98,7 +92,7 @@ export const faqs = [
   },
   {
     q: '¿Qué medios de pago puedo recibir?',
-    a: 'Desde el plan Profesional, pagos en línea por PSE con confirmación automática mediante una pasarela a tu nombre; es el medio que normalmente aprueban las pasarelas para rifas. Trabajo con una pasarela que conoce el negocio, así tu cuenta se aprueba sabiendo lo que vendes. En todos los planes puedes recibir transferencias a Nequi, Daviplata o cuenta bancaria con comprobante, que apruebas desde tu panel.',
+    a: 'Desde el plan Profesional, pagos en línea por PSE con confirmación automática mediante una pasarela a tu nombre; es el medio que normalmente aprueban las pasarelas para rifas. Trabajamos con una pasarela que conoce el negocio, así tu cuenta se aprueba sabiendo lo que vendes. En todos los planes puedes recibir transferencias a Nequi, Daviplata o cuenta bancaria con comprobante, que apruebas desde tu panel.',
   },
   {
     q: '¿Cómo se sabe quién ganó la rifa?',
@@ -106,19 +100,19 @@ export const faqs = [
   },
   {
     q: '¿Puedo administrar la página yo mismo?',
-    a: 'Claro. Te entrego un panel donde creas una rifa en minutos: pones el título, el premio, los números y el precio, y la publicas. Desde ahí mismo subes las fotos, apruebas pagos y descargas tus compradores en Excel, sin saber programar. Además te capacito en una sesión en vivo.',
+    a: 'Claro. Te entregamos un panel donde creas una rifa en minutos: pones el título, el premio, los números y el precio, y la publicas. Desde ahí mismo subes las fotos, apruebas pagos y descargas tus compradores en Excel, sin saber programar. Además te capacitamos en una sesión en vivo.',
   },
   {
     q: '¿Necesito algún permiso para hacer rifas en Colombia?',
-    a: 'Sí. Las rifas en Colombia están reguladas: según su alcance debes tramitar autorización ante la alcaldía o ante Coljuegos. Yo me encargo de la parte tecnológica y te oriento para que tu página muestre la información legal que corresponda. Antes de conectar la pasarela te pido la autorización de tu rifa, porque la pasarela también la va a solicitar.',
+    a: 'Sí. Las rifas en Colombia están reguladas: según su alcance debes tramitar autorización ante la alcaldía o ante Coljuegos. Nosotros nos encargamos de la parte tecnológica y te orientamos para que tu página muestre la información legal que corresponda. Antes de conectar la pasarela te pedimos la autorización de tu rifa, porque la pasarela también la va a solicitar.',
   },
   {
     q: '¿Y si la pasarela me congela la cuenta?',
-    a: 'Muchas pasarelas comerciales tratan las rifas como riesgo alto y congelan la cuenta cuando detectan la actividad. Por eso trabajo con una pasarela que conoce el negocio y aprueba tu cuenta sabiendo lo que vendes.',
+    a: 'Muchas pasarelas comerciales tratan las rifas como riesgo alto y congelan la cuenta cuando detectan la actividad. Por eso trabajamos con una pasarela que conoce el negocio y aprueba tu cuenta sabiendo lo que vendes.',
   },
   {
     q: '¿Qué incluye la mensualidad?',
-    a: 'El hosting de tu página, el certificado de seguridad, las copias de seguridad, el soporte y las actualizaciones del sistema. Tu página se mantiene en línea y al día sin que tengas que preocuparte por la parte técnica.',
+    a: 'En los planes Esencial y Profesional, el dominio y el hosting de tu página, el certificado de seguridad, las copias de seguridad, el soporte y las actualizaciones del sistema. Tu página se mantiene en línea y al día sin que tengas que preocuparte por la parte técnica. En el Empresarial, la infraestructura, el dominio y el hosting se pagan aparte, porque dependen del tamaño de tu operación.',
   },
   {
     q: '¿Aguanta rifas de 5 o 6 cifras?',
@@ -126,7 +120,7 @@ export const faqs = [
   },
   {
     q: 'Si dejo de pagar, ¿de quién son el dominio y los datos?',
-    a: 'Tuyos. El dominio queda registrado a tu nombre y la cuenta de la pasarela también. Si decides irte, te entrego la base de datos de tus compradores y ventas.',
+    a: 'Tuyos. El dominio queda registrado a tu nombre y la cuenta de la pasarela también. Si decides irte, te entregamos la base de datos de tus compradores y ventas.',
   },
   {
     q: '¿La página aparece en Google?',

@@ -21,13 +21,14 @@ function Ticket({ plan }) {
       <div className="grid gap-8 px-6 py-8 lg:grid-cols-[270px_1fr] lg:gap-12 lg:px-10 lg:py-9">
         <div className="flex flex-col items-start">
           <h3 className="display text-[30px] leading-none">{plan.name}</h3>
-          {plan.featured && <p className="mt-1.5 text-[14px] font-semibold text-gold">El que recomiendo</p>}
+          {plan.featured && <p className="mt-1.5 text-[14px] font-semibold text-gold">El que recomendamos</p>}
           <p className="mt-4 leading-none">
             {plan.from && <span className={`mb-1.5 block text-[14px] ${look.soft}`}>Desde</span>}
             <span className="display text-[50px] leading-none tabular-nums">{plan.price}</span>
             <span className={`ml-2 text-[15px] ${look.soft}`}>al mes</span>
           </p>
           <p className={`mt-2.5 text-[15px] ${look.soft}`}>{plan.extra}</p>
+          {plan.apart && <p className="mt-2 text-[15px] font-semibold leading-snug lg:mb-7">{plan.apart}</p>}
           <a href={waLink(`Hola, me interesa el plan ${plan.name} para mi página de rifas.`)} target="_blank" rel="noopener noreferrer"
             className={`mt-7 w-full lg:mt-auto lg:w-auto ${look.button}`}>
             {plan.cta}
@@ -54,7 +55,7 @@ export default function Plans() {
         <div className="mt-12 space-y-4 lg:mt-14 lg:space-y-5">
           {plans.map((p) => <Ticket key={p.name} plan={p} />)}
         </div>
-        <p className="mt-7 max-w-2xl text-[14px] text-ink-mute">La plata llega directo a tus cuentas; yo nunca la toco. La pasarela queda a tu nombre y cobra aparte su tarifa por cada pago.</p>
+        <p className="mt-7 max-w-2xl text-[14px] text-ink-mute">La plata llega directo a tus cuentas; nosotros nunca la tocamos. La pasarela queda a tu nombre y cobra aparte su tarifa por cada pago.</p>
       </div>
     </section>
   )

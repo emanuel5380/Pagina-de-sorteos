@@ -7,7 +7,7 @@ import useStage from '../useStage'
 const STEPS = [
   { title: 'Vender rifas por WhatsApp funciona, hasta que se llena el chat.', text: 'Separas números, revisas pantallazos uno por uno y a las 11 de la noche sigues anotando en el cuaderno quién pagó.' },
   { title: '¿Te congelaron la pasarela en plena venta?', text: 'Muchas pasarelas ven las rifas como riesgo alto y congelan la cuenta, a veces con la plata adentro.' },
-  { title: 'Con tu propia página, todo queda en orden.', text: 'Los números vendidos se bloquean solos y, desde el plan Profesional, te ayudo a conseguir una pasarela que conoce el negocio.' },
+  { title: 'Con tu propia página, todo queda en orden.', text: 'Los números vendidos se bloquean solos y, desde el plan Profesional, te ayudamos a conseguir una pasarela que conoce el negocio.' },
 ]
 
 const CHAT = [
