@@ -88,7 +88,7 @@ export const faqs = [
   },
   {
     q: '¿Los números se asignan al azar o el cliente los escoge?',
-    a: 'Como prefieras. En modo al azar el comprador solo elige cuántos números quiere y el sistema se los asigna sin repetir apenas se confirma el pago; es el más rápido y el que muchos compradores consideran más transparente. En modo tabla, el comprador ve los números disponibles y escoge los suyos. Puedes usar un modo distinto en cada rifa.',
+    a: 'De las dos formas. Al azar, el comprador dice cuántos números quiere y el sistema se los asigna sin repetir. Y si lo activas en la rifa, también puede escoger los suyos: escribe el número, ve si está libre y se lleva hasta 20 por compra; si quiere más, el resto le sale al azar. Lo decides en cada rifa, desde tu panel.',
   },
   {
     q: '¿Qué medios de pago puedo recibir?',

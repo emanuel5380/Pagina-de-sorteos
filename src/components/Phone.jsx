@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 // Celular con pantallas que se deslizan. Lo usan la compra del inicio y la creación de la rifa.
 export const fmt = (n) => '$' + n.toLocaleString('es-CO')
-export const phoneBtn = 'block w-full rounded-full py-2.5 text-center text-[13px] font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.97]'
+export const phoneBtn = 'block w-full rounded-[12px] py-3 text-center text-[13px] font-semibold transition-[transform,background-color] duration-150 ease-out active:scale-[0.97]'
 export const pop = 'transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none'
 
 export default function Phone({ step, views, label, className = '' }) {
